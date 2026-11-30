@@ -1,0 +1,11 @@
+node_modules/
+*.mp4
+.vercel
+.env*
+film/frames/
+keeper/*.json
+scratch/
+brand/ph/
+brand/out/
+brand/*.cjs
+serve.mjs

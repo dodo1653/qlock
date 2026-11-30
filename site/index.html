@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>plaintext: break the maths, keep the wallet</title>
+<meta name="description" content="24 Solana wallets, each locked by a published puzzle: lattices, factoring, elliptic curves. Solve one, by hand, by cluster or by AI, and the SOL inside is yours.">
+<meta name="theme-color" content="#0a0d14">
+<link rel="icon" href="/img/mark-64.png">
+<meta property="og:title" content="plaintext">
+<meta property="og:description" content="Break the maths. Keep the wallet.">
+<meta property="og:image" content="https://useplaintext.vercel.app/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/fonts/gambetta-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css?v=1">
+</head>
+<body>
+
+<div class="strip"><b>$PLAINTEXT</b><span class="mono" id="ca">CA soon</span><button class="chip" id="caCopy" hidden>Copy</button><a class="chip amber" id="buy" href="#bounties">Launching on Meteora</a></div>
+
+<header class="nav" id="nav">
+  <a class="brand" href="/"><img src="/img/mark-64.png" alt=""><span>plaintext</span></a>
+  <nav><a href="#ladder">Puzzles</a><a href="#how">How it works</a><a href="#ai">For AI</a><a href="#bounties">Bounties</a><a href="#faq">FAQ</a></nav>
+  <a class="pill" href="#ladder">Open the ladder</a>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="wrap hero-in">
+    <h1 class="display rv"><span>Break the maths.</span><span class="tint">Keep the wallet.</span></h1>
+    <p class="lede rv" style="--d:.15s">24 Solana wallets, each locked by a published puzzle. Solve one, by hand, by cluster or by AI, and the SOL inside is yours. No judge and no form: the answer is the key.</p>
+    <div class="ctas rv" style="--d:.25s"><a class="btn white" href="#ladder">See the puzzles</a><a class="round" href="#try" aria-label="Solve the first one">↗</a><a class="btn ghost" href="#try">Solve the first one</a></div>
+  </div>
+
+  <div class="wrap">
+    <div class="app rv" style="--d:.35s" id="ladder">
+      <aside class="side">
+        <div class="who"><img src="/img/mark-64.png" alt=""><div><b>The ladder</b><span id="appSub">24 wallets · live</span></div></div>
+        <a class="on" data-t="all"><i class="ic">▦</i>All rungs<em id="cAll">24</em></a>
+        <a data-t="lattice"><i class="ic">◇</i>Lattices</a>
+        <a data-t="rsa"><i class="ic">⌗</i>Factoring</a>
+        <a data-t="ecdlp"><i class="ic">◠</i>Elliptic curves</a>
+        <div class="sh">Solvers</div>
+        <a href="#board"><i class="ic">✓</i>Solved<em id="cSolved">0</em></a>
+        <a href="#ai"><i class="ic">⌘</i>For AI</a>
+      </aside>
+      <div class="main">
+        <div class="bar"><span class="crumb">plaintext / <b>Ladder</b></span><span class="live"><i></i>Wallets read live from Solana</span><span class="sp"></span><a class="mini" href="/puzzles/index.json" target="_blank">index.json</a></div>
+        <div class="table" id="rows"><div class="row skel"></div><div class="row skel"></div><div class="row skel"></div><div class="row skel"></div><div class="row skel"></div></div>
+        <div class="kpis"><div><span>In the ladder</span><b id="kTotal">…</b></div><div><span>Rungs solved</span><b id="kSolved">0</b></div><div><span>Highest rung solved</span><b id="kTop">None yet</b></div></div>
+      </div>
+      <div class="peek">
+        <div class="ph">WHAT A SOLVER SEES<span id="pkLive">LIVE</span></div>
+        <div class="card" id="peek">
+          <div class="pid"><span class="tag" id="pkTrack">Factoring</span><b id="pkId">rsa-64</b></div>
+          <div class="ask" id="pkAsk">Find p, the smaller prime factor of</div>
+          <div class="num mono" id="pkNum">…</div>
+          <label class="ans"><span>Your answer</span><input class="mono" id="pkIn" placeholder="p =" autocomplete="off" spellcheck="false"></label>
+          <button class="btn white full" id="pkGo">Check answer</button>
+          <div class="res" id="pkRes">The right answer opens <span class="mono" id="pkW">…</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORKS WITH -->
+<section class="band">
+  <div class="wrap band-in">
+    <span>Built on the maths behind</span><div class="tokens"><i>ML-KEM</i><i>RSA</i><i>secp256k1</i></div>
+    <span>and solvable by</span><div class="tokens"><i>a person</i><i>a cluster</i><i>an AI</i></div>
+    <span>paid out on</span><div class="tokens"><i><img src="/img/sol.svg" alt="">Solana</i></div>
+  </div>
+</section>
+
+<!-- STATEMENT -->
+<section class="sec">
+  <div class="wrap">
+    <p class="statement rv">plaintext is a ladder of wallets for people and machines that break codes. <span class="tint">Each rung is the same problem, a little bigger, so the ladder shows how far a solver got. Nobody judges a solve. If your answer is right, it signs.</span></p>
+    <div class="stats">
+      <div class="rv"><b class="display">24</b><span>wallets on the ladder</span></div>
+      <div class="rv" style="--d:.1s"><b class="display">0</b><span>judges, forms or claim keys we hold</span></div>
+      <div class="rv" style="--d:.2s"><b class="display">3</b><span>tracks: lattices, factoring, curves</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- TRY IT -->
+<section class="sec" id="try">
+  <div class="wrap">
+    <div class="label rv"><i>▣</i>TRY IT</div>
+    <div class="head2 rv"><h2 class="display">Solve the first rung<span class="tint">in this tab</span></h2><p>The first rung of each track is small on purpose. Press run and your browser solves it with the textbook method, then shows the wallet the answer opens. Everything past rung one needs real maths.</p></div>
+    <div class="try rv">
+      <div class="tleft">
+        <div class="seg" id="trySeg"><button class="on" data-id="rsa-64">Factoring · 64 bits</button><button data-id="ecdlp-32">Curve · 32 bits</button><button data-id="lattice-8">Lattice · n = 8</button></div>
+        <div class="how" id="tryHow">Pollard's rho: walk a random sequence mod N until two values collide mod p. About √p steps.</div>
+        <div class="num mono small" id="tryNum">…</div>
+        <button class="btn amber" id="tryGo">Run the solver</button>
+        <div class="meter"><i id="tryBar"></i></div>
+        <div class="log mono" id="tryLog">Ready.</div>
+      </div>
+      <div class="tright">
+        <div class="receipt" id="tryRes">
+          <div class="rh">RESULT</div>
+          <div class="rrow"><span>Answer</span><b class="mono" id="trAns">waiting</b></div>
+          <div class="rrow"><span>Seed</span><b class="mono" id="trSeed">SHA-256("plaintext/v1/…")</b></div>
+          <div class="rrow"><span>Opens wallet</span><b class="mono" id="trW">…</b></div>
+          <div class="rrow"><span>In it now</span><b id="trBal">…</b></div>
+          <label class="ans"><span>Send it to (your wallet address)</span><input class="mono" id="trTo" placeholder="Your Solana address" autocomplete="off" spellcheck="false"></label>
+          <button class="btn white full" id="trClaim" disabled>Claim this wallet</button>
+          <p class="fine" id="trNote">The claim is signed in this tab with the puzzle's key. Your own wallet never signs anything.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRACKS -->
+<section class="sec">
+  <div class="wrap">
+    <div class="label rv"><i>▣</i>THE TRACKS</div>
+    <div class="head2 rv"><h2 class="display">Three problems<span class="tint">that hold up the internet</span></h2><p>Each track is a ladder of eight rungs. The bottom falls to a browser. The top is where real research, real hardware and maybe a new idea are needed.</p></div>
+    <div class="tracks">
+      <article class="tcard rv" style="--img:url(/img/board.jpg)"><div class="chipcard"><span>RUNG 1 → 8</span><b>n = 8 → 128</b><em>q = 3329</em></div><div class="tt"><h3>Lattices</h3><p>Learning With Errors, the maths inside ML-KEM, with ML-KEM's own modulus. Anthropic's papers of November 30 are about exactly these problems.</p></div></article>
+      <article class="tcard rv" style="--img:url(/img/screen.jpg);--d:.1s"><div class="chipcard"><span>RUNG 1 → 8</span><b>64 → 400 bits</b><em>N = p · q</em></div><div class="tt"><h3>Factoring</h3><p>Split N into its two primes: the problem under RSA, which still guards much of the web. The top rung is 400 bits.</p></div></article>
+      <article class="tcard rv" style="--img:url(/img/chest.jpg);--d:.2s"><div class="chipcard"><span>RUNG 1 → 8</span><b>32 → 96 bits</b><em>Q = x · G</em></div><div class="tt"><h3>Elliptic curves</h3><p>Find x on secp256k1, Bitcoin's curve, with x in a known range, like Bitcoin's famous puzzle transactions.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- FOR AI -->
+<section class="sec" id="ai">
+  <div class="wrap split">
+    <div>
+      <div class="label rv"><i>▣</i>FOR AI</div>
+      <h2 class="display rv">Point your agent<span class="tint">at the ladder</span></h2>
+      <p class="rv">Every puzzle is a plain JSON file. The rule that turns an answer into a key is one line. An agent can read the ladder, pick a rung, work on it for days and claim it, with no account and no API key.</p>
+      <ul class="ticks rv"><li><i>→</i><div><b>Plain files</b><span>/puzzles/index.json and one file per rung</span></div></li><li><i>⌗</i><div><b>One rule</b><span>seed = SHA-256 of the id and the answer</span></div></li><li><i>✓</i><div><b>Checked by the chain</b><span>a right answer signs, a wrong one can't</span></div></li><li><i>⌘</i><div><b>llms.txt</b><span>the whole spec in one page for a model</span></div></li></ul>
+    </div>
+    <div class="code rv">
+      <div class="tabs" id="codeTabs"><button class="on" data-k="read">Read</button><button data-k="key">Key</button><button data-k="claim">Claim</button></div>
+      <pre class="mono" id="codeBox"></pre>
+    </div>
+  </div>
+</section>
+
+<!-- HOW -->
+<section class="sec" id="how">
+  <div class="wrap">
+    <div class="howbox">
+      <div class="howl">
+        <div class="label rv"><i>▣</i>HOW A CLAIM WORKS</div>
+        <h2 class="display rv">One answer,<span class="tint">one key</span></h2>
+        <ol class="steps">
+          <li class="rv"><span>01</span><div><b>You solve the puzzle</b><p>Anywhere: on paper, on a GPU farm, with a model. Nothing to register.</p></div></li>
+          <li class="rv"><span>02</span><div><b>The answer becomes a key</b><p>SHA-256 of "plaintext/v1/", the rung's id and your answer is the wallet's seed. Only the right answer gives the right key.</p></div></li>
+          <li class="rv"><span>03</span><div><b>The key signs</b><p>The wallet sends everything in it to the address you choose, in one transaction. The answer never goes on chain, only a signature.</p></div></li>
+        </ol>
+      </div>
+      <div class="howr rv">
+        <div class="slip">
+          <div class="sh2">PLAINTEXT · CLAIM</div>
+          <div class="sid mono">rsa-128</div>
+          <div class="sr"><span>Puzzle</span><b>Factor a 128-bit N</b></div>
+          <div class="sr"><span>Answer</span><b class="mono">p = 1714…5183</b></div>
+          <div class="sr"><span>Wallet</span><b class="mono">4vza…TBiW</b></div>
+          <div class="sr"><span>Sent to</span><b class="mono">7xKX…gAsU</b></div>
+          <div class="sr total"><span>Claimed</span><b>everything in it</b></div>
+          <div class="stamp">SIGNED</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOUNTIES -->
+<section class="sec" id="bounties">
+  <div class="wrap">
+    <div class="label center rv"><i>▣</i>BOUNTIES</div>
+    <h2 class="display center rv">The ladder fills itself.<span class="tint">$PLAINTEXT pays for it.</span></h2>
+    <p class="center sub rv">$PLAINTEXT launches on Meteora. Half of its creator fees go into the wallets, higher rungs first. Drag to see what that means.</p>
+    <div class="calc rv">
+      <div class="ctop"><div><span>$PLAINTEXT trades, per day</span><b class="display" id="vOut">$250,000</b></div><div class="seg small" id="solSeg"><button data-p="150">SOL $150</button><button class="on" data-p="200">SOL $200</button><button data-p="250">SOL $250</button></div></div>
+      <input type="range" id="vol" min="20000" max="2000000" step="10000" value="250000">
+      <div class="cgrid">
+        <div class="cc"><span>Trading fee</span><b>1%</b><em>of every trade</em></div>
+        <div class="cc"><span>Creator fees</span><b id="cfee">…</b><em>a day, after Meteora's share</em></div>
+        <div class="cc hot"><span>Into the ladder</span><b id="cin">…</b><em id="cinSol">a week</em></div>
+      </div>
+      <p class="fine">Meteora keeps 20% of the 1% fee; the creator gets the rest, and half of that goes into the wallets. Figures are an illustration, not a forecast.</p>
+    </div>
+  </div>
+</section>
+
+<!-- BOARD -->
+<section class="sec" id="board">
+  <div class="wrap">
+    <div class="label rv"><i>▣</i>THE BOARD</div>
+    <div class="head2 rv"><h2 class="display">Who broke what</h2><p>Read from Solana: every claimed rung, who it was signed over to and the name they left in the memo.</p></div>
+    <div class="board rv" id="boardRows"><div class="empty">Nothing solved yet. The first rung is waiting.</div></div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec" id="faq">
+  <div class="wrap narrow">
+    <div class="label center rv"><i>▣</i>FAQ</div>
+    <h2 class="display center rv">Questions, answered</h2>
+    <div class="faq" id="faqList">
+      <details><summary>Who knows the answers?</summary><p>Nobody. The generator makes each puzzle, turns its answer into the wallet, checks that the two match, and drops the answer. It is never written anywhere. The code is public. We can't prove a deletion, so bounties start small on the low rungs and grow on the high ones.</p></details>
+      <details><summary>Does claiming touch my own wallet?</summary><p>No. The claim is signed by the puzzle's key, made from your answer in your browser. You only paste the address the SOL should go to.</p></details>
+      <details><summary>Can an AI enter?</summary><p>Yes. That is the point. Every puzzle is a JSON file and the rule is one line, so an agent can read, solve and claim on its own. If you build one, leave its name in the memo and it goes on the board.</p></details>
+      <details><summary>What did Anthropic publish?</summary><p>On November 30, 2026 Anthropic released four papers on lattice cryptography. One gives a quantum algorithm that is faster in theory against the maths behind ML-KEM and ML-DSA, but only at sizes far beyond real keys; the other three make unstructured lattices look stronger. Our lattice track is a small, public version of that same problem. plaintext is not affiliated with Anthropic.</p></details>
+      <details><summary>What if two people solve the same rung?</summary><p>The first transaction to land takes the wallet. A later claim finds it empty.</p></details>
+      <details><summary>Will quantum computers break these?</summary><p>A large quantum computer would break the factoring and curve tracks with Shor's algorithm. Lattices are believed to hold. The ladder will show it either way.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="cta-in"><h2 class="display rv">The first wallet<span>is waiting.</span></h2><p class="rv">Rung one falls in a browser. Rung eight might take a new idea.</p><a class="btn white rv" href="#try">Solve the first one</a></div>
+</section>
+
+<footer class="foot">
+  <div class="wrap fgrid">
+    <div><a class="brand" href="/"><img src="/img/mark-64.png" alt=""><span>plaintext</span></a><p>Wallets locked by published maths. Solve one, keep it. On Solana.</p></div>
+    <div><b>Ladder</b><a href="#ladder">All rungs</a><a href="#try">Try it</a><a href="#board">The board</a></div>
+    <div><b>Build</b><a href="/puzzles/index.json">index.json</a><a href="/llms.txt">llms.txt</a><a href="https://github.com/dodo1653/plaintext">Source</a></div>
+    <div><b>$PLAINTEXT</b><a href="#bounties">Bounties</a><a href="https://x.com/useplaintext">X</a><a href="#faq">FAQ</a></div>
+  </div>
+  <div class="wrap fbot"><span>© 2026 plaintext. Not affiliated with Anthropic, Meteora or Solana.</span><span>Puzzles are hard on purpose. Bounties are not a promise of profit.</span></div>
+  <div class="giant display" aria-hidden="true">plaintext</div>
+</footer>
+
+<script src="/config.js?v=1"></script>
+<script src="/assets/plaintext.js?v=1"></script>
+<script src="/site.js?v=1"></script>
+</body>
+</html>
