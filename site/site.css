@@ -270,3 +270,7 @@ body{font-size:15px}
 /* the top of the frame is lit, like their grey sky: the nav sits on light, the headline on the dark wall below */
 .sky::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(85% 42% at 50% 0%,rgba(160,168,186,.72),rgba(118,126,144,.3) 45%,transparent 75%)}
 .sky::after{z-index:2}
+
+.btn svg{flex:none}.ghost-nav{gap:7px}
+.snav-right{display:flex;align-items:center;gap:6px}
+.snav-gh{width:40px;height:40px;border-radius:99px;display:grid;place-items:center;color:#9ba6ba;transition:color .3s,background .3s}.snav-gh:hover{color:#fff;background:rgba(255,255,255,.06)}.snav-gh svg{width:18px;height:18px}

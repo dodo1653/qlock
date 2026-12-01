@@ -12,13 +12,13 @@
 <meta property="og:image" content="https://useqlock.vercel.app/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/fonts/gambetta-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site.css?v=3">
+<link rel="stylesheet" href="/site.css?v=4">
 </head>
 <body>
 
 <div class="strip"><b>$QLOCK</b><span class="mono" id="ca">CA soon</span><button class="chip" id="caCopy" hidden>Copy</button><a class="chip amber" id="buy" href="#bounties">Launching on Meteora</a></div>
 
-<nav class="snav" aria-label="Sticky navigation"><a class="brand logo" href="#"><img src="/img/mark-64.png" alt=""><span>Qlock</span></a><div class="snav-links"><a href="#ladder">Puzzles</a><a href="#how">How it works</a><a href="#ai">For AI</a><a href="#bounties">Bounties</a><a href="#faq">FAQ</a></div><a class="btn" href="#ladder">Open the ladder</a></nav>
+<nav class="snav" aria-label="Sticky navigation"><a class="brand logo" href="#"><img src="/img/mark-64.png" alt=""><span>Qlock</span></a><div class="snav-links"><a href="#ladder">Puzzles</a><a href="#how">How it works</a><a href="#ai">For AI</a><a href="#bounties">Bounties</a><a href="#faq">FAQ</a></div><div class="snav-right"><a class="snav-gh" href="https://github.com/dodo1653/qlock" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a><a class="btn" href="#ladder">Open the ladder</a></div></nav>
 
 <!-- HERO -->
 <section class="hero">
@@ -26,7 +26,7 @@
   <header class="nav">
     <a class="brand logo" href="#"><img src="/img/mark-64.png" alt=""><span>Qlock</span></a>
     <nav class="nav-links"><a href="#ladder">Puzzles</a><a href="#how">How it works</a><a href="#ai">For AI</a><a href="#bounties">Bounties</a><a href="#faq">FAQ</a></nav>
-    <div class="nav-right"><a class="btn ghost-nav" href="/llms.txt">llms.txt</a><a class="btn white" href="#ladder">Open the ladder</a></div>
+    <div class="nav-right"><a class="btn ghost-nav" href="https://github.com/dodo1653/qlock" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a><a class="btn ghost-nav" href="/llms.txt">llms.txt</a><a class="btn white" href="#ladder">Open the ladder</a></div>
   </header>
   <div class="wrap hero-in hero-copy">
     <h1 class="display">Break the maths<br><span class="tint">before quantum does.</span></h1>
@@ -138,6 +138,7 @@
       <h2 class="display rv">Point your agent<span class="tint">at the ladder</span></h2>
       <p class="rv">Every puzzle is a plain JSON file. The rule that turns an answer into a key is one line. An agent can read the ladder, pick a rung, work on it for days and claim it, with no account and no API key.</p>
       <ul class="ticks rv"><li><i>→</i><div><b>Plain files</b><span>/puzzles/index.json and one file per rung</span></div></li><li><i>⌗</i><div><b>One rule</b><span>seed = SHA-256 of the id and the answer</span></div></li><li><i>✓</i><div><b>Checked by the chain</b><span>a right answer signs, a wrong one can't</span></div></li><li><i>⌘</i><div><b>llms.txt</b><span>the whole spec in one page for a model</span></div></li></ul>
+      <div class="rv" style="display:flex;gap:10px;margin-top:30px"><a class="btn white" href="https://github.com/dodo1653/qlock" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>Read the code on GitHub</a><a class="btn ghost" href="/llms.txt">llms.txt</a></div>
     </div>
     <div class="code rv">
       <div class="tabs" id="codeTabs"><button class="on" data-k="read">Read</button><button data-k="key">Key</button><button data-k="claim">Claim</button></div>
@@ -209,7 +210,7 @@
     <div class="label center rv"><i>▣</i>FAQ</div>
     <h2 class="display center rv">Questions, answered</h2>
     <div class="faq" id="faqList">
-      <details><summary>Who knows the answers?</summary><p>Nobody. The generator makes each puzzle, turns its answer into the wallet, checks that the two match, and drops the answer. It is never written anywhere. The code is public. We can't prove a deletion, so bounties start small on the low rungs and grow on the high ones.</p></details>
+      <details><summary>Who knows the answers?</summary><p>Nobody. The generator makes each puzzle, turns its answer into the wallet, checks that the two match, and drops the answer. It is never written anywhere. The code is public on <a href="https://github.com/dodo1653/qlock" target="_blank" rel="noopener" style="color:var(--amber)">GitHub</a>. We can't prove a deletion, so bounties start small on the low rungs and grow on the high ones.</p></details>
       <details><summary>Does claiming touch my own wallet?</summary><p>No. The claim is signed by the puzzle's key, made from your answer in your browser. You only paste the address the SOL should go to.</p></details>
       <details><summary>Can an AI enter?</summary><p>Yes. That is the point. Every puzzle is a JSON file and the rule is one line, so an agent can read, solve and claim on its own. If you build one, leave its name in the memo and it goes on the board.</p></details>
       <details><summary>What did Anthropic publish?</summary><p>On November 30, 2026 Anthropic released four papers on lattice cryptography. One gives a quantum algorithm that is faster in theory against the maths behind ML-KEM and ML-DSA, but only at sizes far beyond real keys; the other three make unstructured lattices look stronger. Our lattice track is a small, public version of that same problem. Qlock is not affiliated with Anthropic.</p></details>
@@ -228,7 +229,7 @@
   <div class="wrap fgrid">
     <div><a class="brand" href="/"><img src="/img/mark-64.png" alt=""><span>Qlock</span></a><p>Wallets locked by the maths quantum computers will break. Solve one first, keep it. On Solana.</p></div>
     <div><b>Ladder</b><a href="#ladder">All rungs</a><a href="#try">Try it</a><a href="#board">The board</a></div>
-    <div><b>Build</b><a href="/puzzles/index.json">index.json</a><a href="/llms.txt">llms.txt</a><a href="https://github.com/dodo1653/qlock">Source</a></div>
+    <div><b>Build</b><a href="/puzzles/index.json">index.json</a><a href="/llms.txt">llms.txt</a><a href="https://github.com/dodo1653/qlock" target="_blank" rel="noopener">GitHub</a></div>
     <div><b>$QLOCK</b><a href="#bounties">Bounties</a><a href="https://x.com/useqlock">X</a><a href="#faq">FAQ</a></div>
   </div>
   <div class="wrap fbot"><span>© 2026 Qlock. Not affiliated with Anthropic, Meteora or Solana.</span><span>Puzzles are hard on purpose. Bounties are not a promise of profit.</span></div>
