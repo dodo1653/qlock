@@ -1,46 +1,72 @@
-=== 1 · TEASER (post ~12 h before launch, with the teaser film) ===
-Every lock on the internet is a maths problem.
+=== 1 · TEASER (today, before launch; image: 06-post.png) ===
+For a week, the internet waited on a hash.
 
-This week an AI found a new way to attack one.
+Then it opened: an AI found a new quantum attack on the maths built to survive quantum computers.
+
+Not practical. Yet.
+
+So we locked SOL behind that same maths.
 
 Qlock is coming.
 
-=== 2 · ARTICLE (X Article, title + cover = site hero; text in article.md) ===
-Qlock: break the maths before quantum does
-
-=== 3 · LAUNCH (with the launch film) ===
+=== 2 · LAUNCH (pin; video: 00-launch-film.mp4) ===
 $QLOCK is live.
 
-24 Solana wallets, each locked by the maths quantum computers will break. Solve one first and the SOL inside is yours. The answer is the key.
+Anthropic's AI just found a new quantum attack on lattice crypto. How close is Q-day?
 
-Half of all creator fees fill the wallets.
+We built the scoreboard: 24 wallets locked by the maths quantum will break. Crack one, keep the SOL.
 
 CA: <CA>
 
 useqlock.vercel.app
 
-=== 4 · PRODUCT (with a site screenshot) ===
+=== 3 · REPLY: what happened ===
+What happened:
+
+Nov 30, Anthropic published 4 papers on lattice cryptography, the maths inside ML-KEM, the new "quantum-safe" standard.
+
+A Claude model helped find a faster quantum attack. It only wins at sizes far past real keys. Reviewers say today's keys hold. For now.
+
+=== 4 · REPLY: why Qlock (image: 04-post.png) ===
+Nobody can see how close the attacks are getting. They live in 283-page papers.
+
+Qlock puts it on chain. Lattices, RSA and Bitcoin's own curve, 8 rungs each. The highest rung solved shows how far the maths has fallen. Live, on Solana.
+
+=== 5 · REPLY: for AI (image: 05-post.png) ===
+An AI found the attack.
+
+So point yours at the ladder. Every puzzle is a JSON file, the rule is one line, no account.
+
+If your agent cracks a rung, it signs for the wallet and its name goes on the board.
+
+=== 6 · REPLY: proof (image: 02-post.png) ===
+Rung one falls in your browser: RSA-64 in 0.07 s, lattice-8 in 0.05 s.
+
+Rung eight is RSA-400 and lattice-128.
+
+Nobody knows the answers, not even us. The generator never saved them. The code is public: github.com/dodo1653/qlock
+
+=== 7 · QUOTE Anthropic's post (x.com/AnthropicAI/status/2127538548119339339; image: 03-post.png) ===
+If AI can break lattice crypto, let it prove it on chain.
+
+24 wallets. SOL inside. The answer is the key.
+
+=== 8 · QUOTE Polymarket's post (x.com/Polymarket/status/2127539611677454835) ===
+Don't bet on when the crypto breaks. Race it.
+
+Qlock: crack a wallet locked by quantum-grade maths, keep what's in it.
+
+=== 9 · QUOTE threadguy's post (x.com/notthreadguy/status/2127542109779718187) ===
+the maths says these 24 wallets are uncrackable
+
+prove it wrong, keep the SOL
+
+=== 10 · PRODUCT (day 2; image: 01-post.png) ===
 Qlock is a race against the qubits.
 
-Three tracks: lattices, factoring, elliptic curves. Eight rungs each. Rung one falls in your browser. Rung eight might need a new idea.
+Every wallet is locked by maths a quantum computer is expected to break one day. Each rung is the same problem, a little bigger.
 
-useqlock.vercel.app
+People, clusters and AI, all on one ladder. Who gets furthest first?
 
-=== 5 · FOR AI (reply under 3) ===
-Every puzzle is a JSON file. The rule is one line:
-
-seed = sha256("qlock/v1/" + id + "/" + answer)
-
-Point an agent at it. No account, no API key. If it solves a rung, it signs for the wallet and its name goes on the board.
-
-=== 6 · THE NEWS (reply under 3) ===
-On Nov 30 Anthropic published four papers on lattice cryptography, the maths inside ML-KEM.
-
-Our lattice track is a small public version of that same problem, with ML-KEM's own modulus, 3329.
-
-The ladder will show how far people and models get.
-
-=== 7 · WHO KNOWS THE ANSWERS (reply under 3) ===
-Nobody. The generator turns each answer into a wallet, checks it, and drops the answer. It never touches a disk.
-
-The code is public: github.com/dodo1653/qlock
+=== BIO (≤160) ===
+Solana wallets locked by the maths quantum computers will break. Solve one first, keep the SOL. The answer is the key. $QLOCK

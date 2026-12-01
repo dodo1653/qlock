@@ -1,5 +1,7 @@
 # Qlock: break the maths before quantum does
 
+For a week, the internet waited on a hash. Charles Hoskinson posted the fingerprint of a paper title nobody had seen. Scott Aaronson said AI labs were sitting on cryptography bombshells. Then, on November 30, Anthropic opened it.
+
 Every lock on the internet is a maths problem. Your bank's website, your messages, your wallet: each one is safe only because some problem is too hard to solve in any reasonable time.
 
 Nobody can prove those problems are hard. We believe it because very clever people have tried for decades and failed. That belief gets tested every time someone finds a faster method, and lately the people finding them are not only people.

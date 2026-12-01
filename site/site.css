@@ -247,3 +247,26 @@ html{scroll-behavior:auto}
 .giant.in span i{translate:none;opacity:1;transition:translate 1.4s var(--ease),opacity .9s var(--ease);transition-delay:calc(var(--i)*55ms)}
 @media (max-width:1000px){.nav-links,.nav-right .navtxt,.snav-links{display:none}.toast{right:16px}}
 .brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:18px;letter-spacing:-.02em;color:#fff}.brand img{width:30px;height:30px;border-radius:8px}
+
+/* ================= nav, CA strip and frame: Soldify's measured values (1440 wide) ================= */
+body{font-size:15px}
+.strip{height:47px;padding:9px 16px;background:#0c1220;border-bottom:1px solid rgba(255,255,255,.06);font-size:13px;color:#9ba6ba;gap:12px}
+.strip b{color:#fff;font-weight:700;font-size:14px}.strip .mono{color:#e8ecf3;font-size:12.5px}
+.strip .chip{height:28px;padding:0 13px;border-radius:99px;border:1px solid rgba(255,255,255,.14);color:#fff;font-weight:600;font-size:13px}
+.strip .chip.amber{border:0;background:var(--amber);color:#1a1206}
+.hero{border-radius:18px}
+.hero .nav{height:72px;padding:0 28px}
+.logo{display:flex;align-items:center;gap:9px;font:600 16px/1 var(--sans);letter-spacing:-.02em;color:#fff}
+.logo img{width:26px;height:26px;border-radius:99px;flex:none;object-fit:cover;box-shadow:0 0 0 1px rgba(255,255,255,.14)}
+.nav-links{gap:34px;font:400 13px/1 var(--sans);color:#fff}
+.nav-right{gap:10px}
+.hero .nav-right .btn{height:38px;padding:0 16px;font:500 12.5px/1 var(--sans);border-radius:99px}
+.btn.ghost-nav{background:none;color:#fff;transition:opacity .3s}.btn.ghost-nav::before{content:none}.btn.ghost-nav:hover{opacity:.72}
+.snav{height:54px;padding:0 7px 0 16px;background:rgba(8,12,20,.82);border:1px solid #1d2738;box-shadow:0 12px 32px -16px rgba(0,0,0,.2)}
+.snav .logo{font-size:15px}
+.snav-links{gap:30px;font-size:13px;color:#9ba6ba}
+.snav .btn{height:40px;padding:0 18px;font:500 13.5px/1 var(--sans);border-radius:99px;background:#eef2f8;color:#080c14}
+.snav .btn::before{background:var(--amber)}.snav .btn:hover{color:#1a1206}
+/* the top of the frame is lit, like their grey sky: the nav sits on light, the headline on the dark wall below */
+.sky::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(85% 42% at 50% 0%,rgba(160,168,186,.72),rgba(118,126,144,.3) 45%,transparent 75%)}
+.sky::after{z-index:2}
