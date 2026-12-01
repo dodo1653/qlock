@@ -1,4 +1,4 @@
-# plaintext photography: a safecracker's bench, rendered in Cycles from CC0 Poly Haven models.
+# qlock photography: a safecracker's bench, rendered in Cycles from CC0 Poly Haven models.
 #   blender -b --python scene.py -- <shot> <out.png> [preview]
 import bpy, os, sys, math, mathutils
 argv = sys.argv[sys.argv.index('--') + 1:]
@@ -83,7 +83,7 @@ def recolor(objs, sat, val):
             nt.links.new(hs.outputs['Color'], b.inputs['Base Color']); m['rc'] = 1
 
 def padlock(loc=(0, 0, 0), s=1.0):
-    # the plaintext mark: an open padlock in clear glass. The shackle is one bent tube (a curve with a round bevel):
+    # the qlock mark: an open padlock in clear glass. The shackle is one bent tube (a curve with a round bevel):
     # the long leg sinks into the body, the short leg stands free above it. The keyhole glows amber inside.
     glass = bpy.data.materials.new('glass'); glass.use_nodes = True; b = glass.node_tree.nodes['Principled BSDF']
     b.inputs['Base Color'].default_value = (0.94, 0.96, 1.0, 1); b.inputs['Roughness'].default_value = 0.04; b.inputs['Transmission Weight'].default_value = 1.0; b.inputs['IOR'].default_value = 1.5

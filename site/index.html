@@ -3,23 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>plaintext: break the maths, keep the wallet</title>
-<meta name="description" content="24 Solana wallets, each locked by a published puzzle: lattices, factoring, elliptic curves. Solve one, by hand, by cluster or by AI, and the SOL inside is yours.">
+<title>Qlock: wallets locked by the maths quantum computers will break</title>
+<meta name="description" content="24 Solana wallets, each locked by the maths a quantum computer is meant to break: lattices, factoring, elliptic curves. Solve one first, by hand, by cluster or by AI, and the SOL inside is yours.">
 <meta name="theme-color" content="#0a0d14">
 <link rel="icon" href="/img/mark-64.png">
-<meta property="og:title" content="plaintext">
-<meta property="og:description" content="Break the maths. Keep the wallet.">
-<meta property="og:image" content="https://useplaintext.vercel.app/img/og.jpg">
+<meta property="og:title" content="Qlock">
+<meta property="og:description" content="Break the maths before quantum does.">
+<meta property="og:image" content="https://useqlock.vercel.app/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/fonts/gambetta-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/site.css?v=1">
 </head>
 <body>
 
-<div class="strip"><b>$PLAINTEXT</b><span class="mono" id="ca">CA soon</span><button class="chip" id="caCopy" hidden>Copy</button><a class="chip amber" id="buy" href="#bounties">Launching on Meteora</a></div>
+<div class="strip"><b>$QLOCK</b><span class="mono" id="ca">CA soon</span><button class="chip" id="caCopy" hidden>Copy</button><a class="chip amber" id="buy" href="#bounties">Launching on Meteora</a></div>
 
 <header class="nav" id="nav">
-  <a class="brand" href="/"><img src="/img/mark-64.png" alt=""><span>plaintext</span></a>
+  <a class="brand" href="/"><img src="/img/mark-64.png" alt=""><span>Qlock</span></a>
   <nav><a href="#ladder">Puzzles</a><a href="#how">How it works</a><a href="#ai">For AI</a><a href="#bounties">Bounties</a><a href="#faq">FAQ</a></nav>
   <a class="pill" href="#ladder">Open the ladder</a>
 </header>
@@ -28,8 +28,8 @@
 <section class="hero">
   <div class="hero-bg" aria-hidden="true"></div>
   <div class="wrap hero-in">
-    <h1 class="display rv"><span>Break the maths.</span><span class="tint">Keep the wallet.</span></h1>
-    <p class="lede rv" style="--d:.15s">24 Solana wallets, each locked by a published puzzle. Solve one, by hand, by cluster or by AI, and the SOL inside is yours. No judge and no form: the answer is the key.</p>
+    <h1 class="display rv"><span>Break the maths</span><span class="tint">before quantum does.</span></h1>
+    <p class="lede rv" style="--d:.15s">24 Solana wallets, each locked by the maths a quantum computer is meant to break. Solve one first, by hand, by cluster or by AI, and the SOL inside is yours. The answer is the key.</p>
     <div class="ctas rv" style="--d:.25s"><a class="btn white" href="#ladder">See the puzzles</a><a class="round" href="#try" aria-label="Solve the first one">↗</a><a class="btn ghost" href="#try">Solve the first one</a></div>
   </div>
 
@@ -46,7 +46,7 @@
         <a href="#ai"><i class="ic">⌘</i>For AI</a>
       </aside>
       <div class="main">
-        <div class="bar"><span class="crumb">plaintext / <b>Ladder</b></span><span class="live"><i></i>Wallets read live from Solana</span><span class="sp"></span><a class="mini" href="/puzzles/index.json" target="_blank">index.json</a></div>
+        <div class="bar"><span class="crumb">Qlock / <b>Ladder</b></span><span class="live"><i></i>Wallets read live from Solana</span><span class="sp"></span><a class="mini" href="/puzzles/index.json" target="_blank">index.json</a></div>
         <div class="table" id="rows"><div class="row skel"></div><div class="row skel"></div><div class="row skel"></div><div class="row skel"></div><div class="row skel"></div></div>
         <div class="kpis"><div><span>In the ladder</span><b id="kTotal">…</b></div><div><span>Rungs solved</span><b id="kSolved">0</b></div><div><span>Highest rung solved</span><b id="kTop">None yet</b></div></div>
       </div>
@@ -77,7 +77,7 @@
 <!-- STATEMENT -->
 <section class="sec">
   <div class="wrap">
-    <p class="statement rv">plaintext is a ladder of wallets for people and machines that break codes. <span class="tint">Each rung is the same problem, a little bigger, so the ladder shows how far a solver got. Nobody judges a solve. If your answer is right, it signs.</span></p>
+    <p class="statement rv">Qlock is a race against the qubits. <span class="tint">Each wallet is locked by maths that quantum computers are expected to break one day. Each rung is the same problem, a little bigger, so the ladder shows how far people and machines get first. If your answer is right, it signs.</span></p>
     <div class="stats">
       <div class="rv"><b class="display">24</b><span>wallets on the ladder</span></div>
       <div class="rv" style="--d:.1s"><b class="display">0</b><span>judges, forms or claim keys we hold</span></div>
@@ -104,7 +104,7 @@
         <div class="receipt" id="tryRes">
           <div class="rh">RESULT</div>
           <div class="rrow"><span>Answer</span><b class="mono" id="trAns">waiting</b></div>
-          <div class="rrow"><span>Seed</span><b class="mono" id="trSeed">SHA-256("plaintext/v1/…")</b></div>
+          <div class="rrow"><span>Seed</span><b class="mono" id="trSeed">SHA-256("qlock/v1/…")</b></div>
           <div class="rrow"><span>Opens wallet</span><b class="mono" id="trW">…</b></div>
           <div class="rrow"><span>In it now</span><b id="trBal">…</b></div>
           <label class="ans"><span>Send it to (your wallet address)</span><input class="mono" id="trTo" placeholder="Your Solana address" autocomplete="off" spellcheck="false"></label>
@@ -154,13 +154,13 @@
         <h2 class="display rv">One answer,<span class="tint">one key</span></h2>
         <ol class="steps">
           <li class="rv"><span>01</span><div><b>You solve the puzzle</b><p>Anywhere: on paper, on a GPU farm, with a model. Nothing to register.</p></div></li>
-          <li class="rv"><span>02</span><div><b>The answer becomes a key</b><p>SHA-256 of "plaintext/v1/", the rung's id and your answer is the wallet's seed. Only the right answer gives the right key.</p></div></li>
+          <li class="rv"><span>02</span><div><b>The answer becomes a key</b><p>SHA-256 of "qlock/v1/", the rung's id and your answer is the wallet's seed. Only the right answer gives the right key.</p></div></li>
           <li class="rv"><span>03</span><div><b>The key signs</b><p>The wallet sends everything in it to the address you choose, in one transaction. The answer never goes on chain, only a signature.</p></div></li>
         </ol>
       </div>
       <div class="howr rv">
         <div class="slip">
-          <div class="sh2">PLAINTEXT · CLAIM</div>
+          <div class="sh2">QLOCK · CLAIM</div>
           <div class="sid mono">rsa-128</div>
           <div class="sr"><span>Puzzle</span><b>Factor a 128-bit N</b></div>
           <div class="sr"><span>Answer</span><b class="mono">p = 1714…5183</b></div>
@@ -178,10 +178,10 @@
 <section class="sec" id="bounties">
   <div class="wrap">
     <div class="label center rv"><i>▣</i>BOUNTIES</div>
-    <h2 class="display center rv">The ladder fills itself.<span class="tint">$PLAINTEXT pays for it.</span></h2>
-    <p class="center sub rv">$PLAINTEXT launches on Meteora. Half of its creator fees go into the wallets, higher rungs first. Drag to see what that means.</p>
+    <h2 class="display center rv">The ladder fills itself.<span class="tint">$QLOCK pays for it.</span></h2>
+    <p class="center sub rv">$QLOCK launches on Meteora. Half of its creator fees go into the wallets, higher rungs first. Drag to see what that means.</p>
     <div class="calc rv">
-      <div class="ctop"><div><span>$PLAINTEXT trades, per day</span><b class="display" id="vOut">$250,000</b></div><div class="seg small" id="solSeg"><button data-p="150">SOL $150</button><button class="on" data-p="200">SOL $200</button><button data-p="250">SOL $250</button></div></div>
+      <div class="ctop"><div><span>$QLOCK trades, per day</span><b class="display" id="vOut">$250,000</b></div><div class="seg small" id="solSeg"><button data-p="150">SOL $150</button><button class="on" data-p="200">SOL $200</button><button data-p="250">SOL $250</button></div></div>
       <input type="range" id="vol" min="20000" max="2000000" step="10000" value="250000">
       <div class="cgrid">
         <div class="cc"><span>Trading fee</span><b>1%</b><em>of every trade</em></div>
@@ -211,9 +211,9 @@
       <details><summary>Who knows the answers?</summary><p>Nobody. The generator makes each puzzle, turns its answer into the wallet, checks that the two match, and drops the answer. It is never written anywhere. The code is public. We can't prove a deletion, so bounties start small on the low rungs and grow on the high ones.</p></details>
       <details><summary>Does claiming touch my own wallet?</summary><p>No. The claim is signed by the puzzle's key, made from your answer in your browser. You only paste the address the SOL should go to.</p></details>
       <details><summary>Can an AI enter?</summary><p>Yes. That is the point. Every puzzle is a JSON file and the rule is one line, so an agent can read, solve and claim on its own. If you build one, leave its name in the memo and it goes on the board.</p></details>
-      <details><summary>What did Anthropic publish?</summary><p>On November 30, 2026 Anthropic released four papers on lattice cryptography. One gives a quantum algorithm that is faster in theory against the maths behind ML-KEM and ML-DSA, but only at sizes far beyond real keys; the other three make unstructured lattices look stronger. Our lattice track is a small, public version of that same problem. plaintext is not affiliated with Anthropic.</p></details>
+      <details><summary>What did Anthropic publish?</summary><p>On November 30, 2026 Anthropic released four papers on lattice cryptography. One gives a quantum algorithm that is faster in theory against the maths behind ML-KEM and ML-DSA, but only at sizes far beyond real keys; the other three make unstructured lattices look stronger. Our lattice track is a small, public version of that same problem. Qlock is not affiliated with Anthropic.</p></details>
       <details><summary>What if two people solve the same rung?</summary><p>The first transaction to land takes the wallet. A later claim finds it empty.</p></details>
-      <details><summary>Will quantum computers break these?</summary><p>A large quantum computer would break the factoring and curve tracks with Shor's algorithm. Lattices are believed to hold. The ladder will show it either way.</p></details>
+      <details><summary>Will quantum computers break these?</summary><p>A large enough quantum computer would break the factoring and curve tracks with Shor's algorithm. Lattices are the maths chosen to survive it. That is the race: the ladder shows how far classical maths, clusters and AI get before the qubits arrive.</p></details>
     </div>
   </div>
 </section>
@@ -225,17 +225,17 @@
 
 <footer class="foot">
   <div class="wrap fgrid">
-    <div><a class="brand" href="/"><img src="/img/mark-64.png" alt=""><span>plaintext</span></a><p>Wallets locked by published maths. Solve one, keep it. On Solana.</p></div>
+    <div><a class="brand" href="/"><img src="/img/mark-64.png" alt=""><span>Qlock</span></a><p>Wallets locked by the maths quantum computers will break. Solve one first, keep it. On Solana.</p></div>
     <div><b>Ladder</b><a href="#ladder">All rungs</a><a href="#try">Try it</a><a href="#board">The board</a></div>
-    <div><b>Build</b><a href="/puzzles/index.json">index.json</a><a href="/llms.txt">llms.txt</a><a href="https://github.com/dodo1653/plaintext">Source</a></div>
-    <div><b>$PLAINTEXT</b><a href="#bounties">Bounties</a><a href="https://x.com/useplaintext">X</a><a href="#faq">FAQ</a></div>
+    <div><b>Build</b><a href="/puzzles/index.json">index.json</a><a href="/llms.txt">llms.txt</a><a href="https://github.com/dodo1653/qlock">Source</a></div>
+    <div><b>$QLOCK</b><a href="#bounties">Bounties</a><a href="https://x.com/useqlock">X</a><a href="#faq">FAQ</a></div>
   </div>
-  <div class="wrap fbot"><span>© 2026 plaintext. Not affiliated with Anthropic, Meteora or Solana.</span><span>Puzzles are hard on purpose. Bounties are not a promise of profit.</span></div>
-  <div class="giant display" aria-hidden="true">plaintext</div>
+  <div class="wrap fbot"><span>© 2026 Qlock. Not affiliated with Anthropic, Meteora or Solana.</span><span>Puzzles are hard on purpose. Bounties are not a promise of profit.</span></div>
+  <div class="giant display" aria-hidden="true">Qlock</div>
 </footer>
 
 <script src="/config.js?v=1"></script>
-<script src="/assets/plaintext.js?v=1"></script>
+<script src="/assets/qlock.js?v=1"></script>
 <script src="/site.js?v=1"></script>
 </body>
 </html>

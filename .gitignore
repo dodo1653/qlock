@@ -9,3 +9,5 @@ brand/ph/
 brand/out/
 brand/*.cjs
 serve.mjs
+redirect/
+.vercel-useplaintext/

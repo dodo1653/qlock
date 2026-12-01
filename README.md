@@ -1,21 +1,21 @@
-# plaintext
+# Qlock
 
-**Break the maths. Keep the wallet.**
+**Break the maths before quantum does.**
 
-24 Solana wallets, each locked by a published puzzle. Solve one, by hand, by cluster or by AI, and the SOL inside is yours.
+24 Solana wallets, each locked by the maths a quantum computer is meant to break. Solve one, by hand, by cluster or by AI, and the SOL inside is yours.
 No judge and no form: the answer is the key.
 
-Live: https://useplaintext.vercel.app · Spec for models: [`site/llms.txt`](site/llms.txt)
+Live: https://useqlock.vercel.app · Spec for models: [`site/llms.txt`](site/llms.txt)
 
 ## The rule
 
 ```
-seed   = SHA-256( "plaintext/v1/" + id + "/" + answer )
+seed   = SHA-256( "qlock/v1/" + id + "/" + answer )
 wallet = the Solana (ed25519) keypair from that 32-byte seed
 ```
 
 Only the right answer gives the right key, so the chain itself checks every solve. A claim is a transfer signed by that key,
-with a memo `plaintext:{id}:{name}` for the board. The answer never goes on chain, only a signature.
+with a memo `qlock:{id}:{name}` for the board. The answer never goes on chain, only a signature.
 
 ## The ladder
 
@@ -38,11 +38,11 @@ on the low rungs.
 
 - `core/lib.mjs`: the rule, the answer checker, the generator
 - `core/solvers.mjs`: the warm-up solvers the site runs
-- `core/browser.mjs`: ladder, live balances, board and claim (bundled to `site/assets/plaintext.js`)
+- `core/browser.mjs`: ladder, live balances, board and claim (bundled to `site/assets/qlock.js`)
 - `site/`: the website and the public puzzles (`site/puzzles/*.json`)
 - `brand/scene.py`: the photography, rendered in Blender Cycles from CC0 Poly Haven models
 
-## $PLAINTEXT
+## $QLOCK
 
 Launches on Meteora. Half of its creator fees go into the wallets, higher rungs first.
 

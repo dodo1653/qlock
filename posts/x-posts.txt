@@ -3,33 +3,33 @@ Every lock on the internet is a maths problem.
 
 This week an AI found a new way to attack one.
 
-plaintext is coming.
+Qlock is coming.
 
 === 2 · ARTICLE (X Article, title + cover = site hero; text in article.md) ===
-plaintext: break the maths, keep the wallet
+Qlock: break the maths before quantum does
 
 === 3 · LAUNCH (with the launch film) ===
-$PLAINTEXT is live.
+$QLOCK is live.
 
-24 Solana wallets, each locked by a published puzzle. Solve one and the SOL inside is yours. No judge: the answer is the key.
+24 Solana wallets, each locked by the maths quantum computers will break. Solve one first and the SOL inside is yours. The answer is the key.
 
 Half of all creator fees fill the wallets.
 
 CA: <CA>
 
-useplaintext.vercel.app
+useqlock.vercel.app
 
 === 4 · PRODUCT (with a site screenshot) ===
-plaintext is a ladder of wallets for people and machines that break codes.
+Qlock is a race against the qubits.
 
 Three tracks: lattices, factoring, elliptic curves. Eight rungs each. Rung one falls in your browser. Rung eight might need a new idea.
 
-useplaintext.vercel.app
+useqlock.vercel.app
 
 === 5 · FOR AI (reply under 3) ===
 Every puzzle is a JSON file. The rule is one line:
 
-seed = sha256("plaintext/v1/" + id + "/" + answer)
+seed = sha256("qlock/v1/" + id + "/" + answer)
 
 Point an agent at it. No account, no API key. If it solves a rung, it signs for the wallet and its name goes on the board.
 
@@ -43,4 +43,4 @@ The ladder will show how far people and models get.
 === 7 · WHO KNOWS THE ANSWERS (reply under 3) ===
 Nobody. The generator turns each answer into a wallet, checks it, and drops the answer. It never touches a disk.
 
-The code is public: github.com/dodo1653/plaintext
+The code is public: github.com/dodo1653/qlock

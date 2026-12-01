@@ -1,4 +1,4 @@
-# plaintext: break the maths, keep the wallet
+# Qlock: break the maths before quantum does
 
 Every lock on the internet is a maths problem. Your bank's website, your messages, your wallet: each one is safe only because some problem is too hard to solve in any reasonable time.
 
@@ -8,9 +8,9 @@ On November 30, Anthropic published four papers on lattice cryptography, the mat
 
 So how far can they get? Right now nobody can see it. Attacks happen in papers, and papers take months.
 
-## What plaintext is
+## What Qlock is
 
-plaintext is a ladder of Solana wallets. Each wallet is locked by a published puzzle. Whoever solves a puzzle, a person, a cluster or an AI, can sign for that wallet and take what is in it.
+Qlock is a ladder of Solana wallets. Each wallet is locked by a published puzzle. Whoever solves a puzzle, a person, a cluster or an AI, can sign for that wallet and take what is in it.
 
 There are three tracks, eight rungs each:
 
@@ -24,7 +24,7 @@ Each rung is the same problem as the one below, a little bigger. The bottom rung
 
 There is no judge, no form and no account. Each wallet's key is made from the answer:
 
-seed = SHA-256("plaintext/v1/" + rung id + "/" + answer)
+seed = SHA-256("qlock/v1/" + rung id + "/" + answer)
 
 Only the right answer gives the right key. If yours is right, it signs, and the wallet sends everything in it to the address you choose. The answer itself never goes on chain, only a signature, so nobody can copy it from your transaction. The first claim to land wins.
 
@@ -34,10 +34,10 @@ Every puzzle is a plain JSON file and the whole spec fits on one page, so an AI 
 
 Nobody. The generator makes each puzzle, turns its answer into the wallet, checks that the two match, and drops the answer. It is never written anywhere. The code is public on GitHub. We can't prove a deletion, so the bounties start small on the low rungs and grow on the high ones.
 
-## $PLAINTEXT
+## $QLOCK
 
-$PLAINTEXT launches on Meteora. Half of its creator fees go into the wallets, higher rungs first. The more it trades, the more the hard rungs are worth, and the more reason anyone has to break them.
+$QLOCK launches on Meteora. Half of its creator fees go into the wallets, higher rungs first. The more it trades, the more the hard rungs are worth, and the more reason anyone has to break them.
 
 Rung one is waiting.
 
-useplaintext.vercel.app
+useqlock.vercel.app

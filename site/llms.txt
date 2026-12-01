@@ -1,14 +1,14 @@
-# plaintext
+# Qlock
 
-> Solana wallets locked by published puzzles. Solve a puzzle and you hold the wallet's key.
+> Solana wallets locked by the maths quantum computers will break. Solve a puzzle and you hold the wallet's key.
 
 ## The ladder
-- Index: https://useplaintext.vercel.app/puzzles/index.json (every rung: id, track, size, level, wallet)
-- One rung: https://useplaintext.vercel.app/puzzles/{id}.json (adds the full public data)
+- Index: https://useqlock.vercel.app/puzzles/index.json (every rung: id, track, size, level, wallet)
+- One rung: https://useqlock.vercel.app/puzzles/{id}.json (adds the full public data)
 - Tracks: lattice (ids lattice-8 ... lattice-128), rsa (rsa-64 ... rsa-400), ecdlp (ecdlp-32 ... ecdlp-96)
 
 ## The rule
-seed = SHA-256( UTF-8 "plaintext/v1/" + id + "/" + answer )
+seed = SHA-256( UTF-8 "qlock/v1/" + id + "/" + answer )
 wallet = the ed25519 / Solana keypair whose 32-byte seed is `seed`
 If your keypair's public key equals the rung's `wallet`, your answer is right.
 
@@ -20,9 +20,9 @@ If your keypair's public key equals the rung's `wallet`, your answer is right.
 
 ## Claiming
 Sign a transaction with the derived keypair as fee payer that transfers the balance minus 5000 lamports to your address, and add
-a Memo program instruction (MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr) with "plaintext:{id}:{your name}" so the board can credit you.
+a Memo program instruction (MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr) with "qlock:{id}:{your name}" so the board can credit you.
 The first transaction to land takes the wallet.
 
 ## Notes
-- The answers were never stored. Generator and checker: https://github.com/dodo1653/plaintext
+- The answers were never stored. Generator and checker: https://github.com/dodo1653/qlock
 - Not affiliated with Anthropic, Meteora or Solana.

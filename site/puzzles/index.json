@@ -1,7 +1,7 @@
 {
  "v": 1,
- "created": "2026-11-30T23:40:47.040Z",
- "seed": "SHA-256(\"plaintext/v1/\" + id + \"/\" + answer)",
+ "created": "2026-12-01T00:28:10.601Z",
+ "seed": "SHA-256(\"qlock/v1/\" + id + \"/\" + answer)",
  "puzzles": [
   {
    "id": "lattice-8",
@@ -10,7 +10,7 @@
    "m": 16,
    "q": 3329,
    "eta": 2,
-   "wallet": "JD8nCJoEN8xmCGjTn5ePLBTNeu46PUyRMUHMCaKiy6dq",
+   "wallet": "72i7PF3bnQSUcciMz8GQwE7ZtDA1bsTgJ9MXFV95NNTJ",
    "level": 1
   },
   {
@@ -20,7 +20,7 @@
    "m": 32,
    "q": 3329,
    "eta": 2,
-   "wallet": "6GWvwCTjRPgMFWXbb2nnASnG7sLQnf52dc54PCDNm8E4",
+   "wallet": "BrKStvo5HXZVs2TiZHTycjqo3Xsvf3rgCvjhChdXDuF4",
    "level": 2
   },
   {
@@ -30,7 +30,7 @@
    "m": 48,
    "q": 3329,
    "eta": 2,
-   "wallet": "BZ311euT8LffZPB6Zc2HfXioNHqNGre2MGPBAKXc2Dmp",
+   "wallet": "Dqmyu4e3gtPCf47D6fAG5qoMceEnvbphCEZfkMVZ7emQ",
    "level": 3
   },
   {
@@ -40,7 +40,7 @@
    "m": 64,
    "q": 3329,
    "eta": 2,
-   "wallet": "5pHKHmCSGZ5AXaguZgMWWZUD2QAgRwwdnmwqibSCGK4p",
+   "wallet": "AJJMradgRsvrn7YnqRxBaYDgyPdyLrgdBnyE2wkcP2wP",
    "level": 4
   },
   {
@@ -50,7 +50,7 @@
    "m": 96,
    "q": 3329,
    "eta": 2,
-   "wallet": "3upkUzPEEwmSaWUT6oJBjbi8ZxGB3cjZSg9WcThpVfvr",
+   "wallet": "8rG9z3Y3PsxZ7NEYAVHdpahPMjLUoNnwbpQvYCrtYYDe",
    "level": 5
   },
   {
@@ -60,7 +60,7 @@
    "m": 128,
    "q": 3329,
    "eta": 2,
-   "wallet": "3SFux7A5W3FmWxTviF7kkFNVtJHShGC8Pydpp1vTpQds",
+   "wallet": "4nLrFTrGkhtbEd2m7t6YkQsoVn3rD8AXthoyWzW3hmEe",
    "level": 6
   },
   {
@@ -70,7 +70,7 @@
    "m": 192,
    "q": 3329,
    "eta": 2,
-   "wallet": "9ETB1EJxNgJCMMRXcY34rTm5BqfiR5BUVmi85oRGbX4F",
+   "wallet": "FEYb7h8W2BAp3B2c5EMgAtHqAcJx3kxrqS1iq4KuuKot",
    "level": 7
   },
   {
@@ -80,71 +80,71 @@
    "m": 256,
    "q": 3329,
    "eta": 2,
-   "wallet": "5RdjVjoHVzs2JuMN98YqPzTkttiPxh5yNGDdEgrqFiE2",
+   "wallet": "Hmksqpurh3aSjWVsVaEv8CspyoHohdhyJYw4g5SgBrrB",
    "level": 8
   },
   {
    "id": "rsa-64",
    "track": "rsa",
    "bits": 64,
-   "N": "13158250740370995257",
-   "wallet": "8oZWAxduZruLMY4n7zAap7riBqnVmTphtjWuC5WER1QS",
+   "N": "12749953637209973501",
+   "wallet": "EjBj2hPbdcf5tZEpL3NTtWK7BqoTDRVDnmce9tLhJXfm",
    "level": 1
   },
   {
    "id": "rsa-96",
    "track": "rsa",
    "bits": 96,
-   "N": "73044513129114104587720344587",
-   "wallet": "7EiQvLJCWhUFa4h5qYhQaKrrV6vuDaMGdYRxiegMV3KX",
+   "N": "66072627845969463429405199591",
+   "wallet": "HvHz9McZvSyCi6efoGWtsXi63LXuCf4PgRH9RRyKDmg5",
    "level": 2
   },
   {
    "id": "rsa-128",
    "track": "rsa",
    "bits": 128,
-   "N": "269322847382599212033217254407443366387",
-   "wallet": "4vzahsgeCqKB75ELF7VuRNKa5NuF6yKrN7fFmmuTMBiW",
+   "N": "207565226335530439070752481421382820489",
+   "wallet": "GmGxjQcRB5dBvEDZQFCD6Swthqwx8ym84bkE1LhvgVir",
    "level": 3
   },
   {
    "id": "rsa-160",
    "track": "rsa",
    "bits": 160,
-   "N": "1091015742079208953399740110046775100428860268847",
-   "wallet": "CE1tDr8wM1Qpzv2KAR42h5EKXCWPFD3EHomRmjfiUGfb",
+   "N": "1323436975251842005047789480436942837786568508091",
+   "wallet": "3SCRtrvwLeggc5NSs7J82ukHVsEmLAiLud4ff5XwZ6fv",
    "level": 4
   },
   {
    "id": "rsa-192",
    "track": "rsa",
    "bits": 192,
-   "N": "4443430588807388132462046052446849756382333003287589884373",
-   "wallet": "9omxRvRApkV31ZtSBZhCGYCqnYzTopXRrHLYzETJZXMC",
+   "N": "4886294881123223010003183441440227209849769756765195722623",
+   "wallet": "3HatcLQczV2ke66vxbrE8iRpisv4gYT6UTxwdt6T7RxX",
    "level": 5
   },
   {
    "id": "rsa-256",
    "track": "rsa",
    "bits": 256,
-   "N": "88789248613701292368646637455663369895876815631266610552291740914720737290433",
-   "wallet": "5myJKh3rN4qJws15akxaw7qEhonoXvpLzEfRCMaeXC6j",
+   "N": "113298351320562882335922654004642073542878359580552599995426486011560812836743",
+   "wallet": "D2yG5v1fWM9FxkuAnJEWH5Nr7goDfiXB2ocYbLHrqRkp",
    "level": 6
   },
   {
    "id": "rsa-320",
    "track": "rsa",
    "bits": 320,
-   "N": "1820386782421736664535640556582946234016318363491477550431065617130726701366440103224607273781931",
-   "wallet": "BvB6jPp33DWzo2j7NjGio7oWhxJkHj9UfpVahYP61sDg",
+   "N": "1452239887195640180156474201549855709507931696607435413106623417010561118027846023100953456191741",
+   "wallet": "J9MmSqmyEbbibPkq6fEwi5yHdrnuup2SrEZ4Bc4Fskn2",
    "level": 7
   },
   {
    "id": "rsa-400",
    "track": "rsa",
    "bits": 400,
-   "N": "1992796650303079089148483046130188815355687593757090702897510381420837716113965345618477429236791149600225484783196533871",
-   "wallet": "uVmySe7H4tadMeoLiJkzKqtNACkji4NaGkqk3bZNzA2",
+   "N": "1813479275150188835575658235693784681175170674854267055273259812090135484286153435082667410903407976959419119708817312067",
+   "wallet": "9XS7nEynmud5BadnZ9svg7Bdi19wWXvwLWQS2qsX3wXG",
    "level": 8
   },
   {
@@ -155,8 +155,8 @@
     "2147483648",
     "4294967295"
    ],
-   "Q": "02da7c3d26af904d0a57e46ebbbeb24b374aadbab9b92602957b294cecf61a9595",
-   "wallet": "8cw5PR8auwsEPVzbPnKQKxxHLYh8JtNLBKY6S1scQB6U",
+   "Q": "0318f86a3a9fed60e131236ad9ecc2035b9444cf73f634b3c0b9f680ff7e4fa0d6",
+   "wallet": "5JXu6Ab5hQ5Box7pdDVEm3uW78iCjBeAM2Wcg23CdKQ7",
    "level": 1
   },
   {
@@ -167,8 +167,8 @@
     "549755813888",
     "1099511627775"
    ],
-   "Q": "03d22e7a9adb87a724faf728d940f0c03215f49cecad5356335ae9d61b51118f5f",
-   "wallet": "DiayP67UT96PALnfio18yP3uB5bfYUExgZHQjrJothVL",
+   "Q": "031772aeeeaeb39ef3ac046d9599ac5d530c96d7dc51a548ec34cf4959959cb347",
+   "wallet": "EYYtwRqQky7cZYHpqxwrrYcytpzFC34PZXxxqk6fPEoH",
    "level": 2
   },
   {
@@ -179,8 +179,8 @@
     "140737488355328",
     "281474976710655"
    ],
-   "Q": "02f249f57c112bb263785f298461fa2036550e1bb822daedc690f5c3c90cb0f299",
-   "wallet": "7ken3234MFkLA3FtGmomC1PMtrAkPbBRBfzWVzDEyvU2",
+   "Q": "021747de58ec5b9322ea70be538520dad82bfcadf6b185a0bae98793ad00f02649",
+   "wallet": "8KQqy6XhFX6EycUzr5dw5uch7uJJoDtyKLp7raM8vU9P",
    "level": 3
   },
   {
@@ -191,8 +191,8 @@
     "36028797018963968",
     "72057594037927935"
    ],
-   "Q": "03ebbf6ca1dfd2b6589cd527c4b17c15db9fdccb8ebe0bbd4df9d44b0c29e4fc3b",
-   "wallet": "39YJck3NzJfJizPfFwjcGaC3veFmTQuJ8BjBrDFfKZqv",
+   "Q": "02c0811c482721590154ac15221504c03bb064774b662ebd89e9699e0a419d47c4",
+   "wallet": "CkgDhz2WGYmyyMgY6w6spLbL2EAueTjQZ4EzS7DSEfon",
    "level": 4
   },
   {
@@ -203,8 +203,8 @@
     "9223372036854775808",
     "18446744073709551615"
    ],
-   "Q": "0398aef5679727c51ac600f46f9d3e1f7388a4d144c1c90a0452dc0b573b7e4ac5",
-   "wallet": "8d8e6Q1ar8rzgQd4BNKMMCCKf5sCa5rsZcd2jANc5rWN",
+   "Q": "02b782a52824986e49bb2884daee9cf95c3ed2b93d8ff0e0cbbd7a9ede5e6537db",
+   "wallet": "5AmDnp4au3g9rDVbuTnB2UGkqbc33Mj1G42AdjBxWU7j",
    "level": 5
   },
   {
@@ -215,8 +215,8 @@
     "2361183241434822606848",
     "4722366482869645213695"
    ],
-   "Q": "02ee30eca751428e87704f77dff5b45671ab5049c9dd2281d16e744e7e39baccda",
-   "wallet": "C5B5U3zNGLVQ9EAFQW22AfEFqNUvLFqBREiAFCyrGLHT",
+   "Q": "03abb7b9d1a9aae779f3a4dc500051509bc2fa816f1aa4b5821b4e1a07d8533e97",
+   "wallet": "RErN7mQtfn1GXEAYy5Vk9wkQbFMUTRpEwcyWEAw2Xya",
    "level": 6
   },
   {
@@ -227,8 +227,8 @@
     "604462909807314587353088",
     "1208925819614629174706175"
    ],
-   "Q": "02847dc2c0f1939d2af243fa26fc366932de6779f235bd0b8ce6c104cbdb4149d2",
-   "wallet": "88qh7F1Jx2gsPtieJnTnM4DX8JLP59y1u8cr7ZrsiYVd",
+   "Q": "02f31b7b5785b500c06324beda6c73d739567684134dbc6ed3b7eb790059eb7279",
+   "wallet": "9JZNZy5krYTkQN5DXnLY2AreLtosEhnj43QL8fDSrL7t",
    "level": 7
   },
   {
@@ -239,8 +239,8 @@
     "39614081257132168796771975168",
     "79228162514264337593543950335"
    ],
-   "Q": "0252fe7a7a3781306263cd575e7d8ceaa94c52efa43f9eeb19ed1e83f1f4104bd3",
-   "wallet": "A2QzoXXVwtqvyWzKW1WVKKFeNALAggbWtWJYY5s918wR",
+   "Q": "031d051a1187133fafd22d5ad04213e1184a03064c5a2ddb027a63d52f78389424",
+   "wallet": "2UmwVTAMYpSucyP64XQAA4LjPWZDMiNSnFMvjTWGGDaA",
    "level": 8
   }
  ]

@@ -1,8 +1,8 @@
-// plaintext site: reveals, the live ladder (index.json + balances from Solana), the solver peek card, the in-browser warm-up
+// qlock site: reveals, the live ladder (index.json + balances from Solana), the solver peek card, the in-browser warm-up
 // solvers and claim, the code tabs, the bounty calculator and the board of claimed rungs.
 (() => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)]
-  const P = window.Plaintext, C = window.PLAINTEXT || {}
+  const P = window.Qlock, C = window.QLOCK || {}
   const sol = (l) => (l / 1e9).toLocaleString(undefined, { maximumFractionDigits: l >= 1e10 ? 1 : 3 }) + ' SOL'
   const short = (a) => a.slice(0, 4) + '…' + a.slice(-4)
   const TRACK = { lattice: 'Lattice', rsa: 'Factoring', ecdlp: 'Elliptic curve' }
@@ -56,7 +56,7 @@
   async function tryShow() {
     const p = await P.puzzle(tryId); $('#tryHow').textContent = HOW[tryId]
     $('#tryNum').textContent = p.track === 'rsa' ? 'N = ' + p.N : p.track === 'ecdlp' ? `Q = ${p.Q}\nx between ${p.range[0]} and ${p.range[1]}` : `n = ${p.n}, m = ${p.m}, q = 3329\nb = ${p.b.join(', ')}`
-    $('#trAns').textContent = 'waiting'; $('#trSeed').textContent = `SHA-256("plaintext/v1/${p.id}/…")`; $('#trW').textContent = short(p.wallet)
+    $('#trAns').textContent = 'waiting'; $('#trSeed').textContent = `SHA-256("qlock/v1/${p.id}/…")`; $('#trW').textContent = short(p.wallet)
     $('#trBal').textContent = BAL[p.id] ? sol(BAL[p.id]) : 'empty for now'; $('#tryBar').style.width = '0'; $('#tryLog').textContent = 'Ready.'; $('#trClaim').disabled = true; found = null
   }
   $$('#trySeg button').forEach((b) => (b.onclick = () => { $$('#trySeg button').forEach((x) => x.classList.toggle('on', x === b)); tryId = b.dataset.id; tryShow() }))
@@ -84,14 +84,14 @@
   // ---------------------------------------------------------------- for AI: code tabs
   const CODE = {
     read: `<span class="c"># every rung, its size and its wallet</span>
-curl https://useplaintext.vercel.app/puzzles/index.json
+curl https://useqlock.vercel.app/puzzles/index.json
 
 <span class="c"># one rung, everything you need to solve it</span>
-curl https://useplaintext.vercel.app/puzzles/<span class="k">rsa-128</span>.json
+curl https://useqlock.vercel.app/puzzles/<span class="k">rsa-128</span>.json
 { <span class="s">"id"</span>: "rsa-128", <span class="s">"track"</span>: "rsa", <span class="s">"bits"</span>: 128,
   <span class="s">"N"</span>: "2961…0617", <span class="s">"wallet"</span>: "4vza…TBiW" }`,
     key: `<span class="c"># the answer is the key</span>
-seed   = sha256("plaintext/v1/" + id + "/" + answer)
+seed   = sha256("qlock/v1/" + id + "/" + answer)
 wallet = ed25519_keypair_from_seed(seed)
 
 <span class="c"># answers, written exactly so</span>
@@ -101,7 +101,7 @@ lattice  s, each entry mod 3329, comma-separated`,
     claim: `<span class="c"># sweep the wallet to yourself (any Solana SDK)</span>
 kp  = Keypair.fromSeed(seed)
 tx  = transfer(kp → you, balance − 5000)
-    + memo("plaintext:" + id + ":" + <span class="k">your_name</span>)
+    + memo("qlock:" + id + ":" + <span class="k">your_name</span>)
 send(tx signed by kp)
 
 <span class="c"># the memo name goes on the board</span>`,

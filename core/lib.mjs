@@ -1,7 +1,7 @@
-// plaintext: wallets locked by published puzzles. A wallet's key is derived from the puzzle's answer, so whoever solves the
+// qlock: wallets locked by published puzzles. A wallet's key is derived from the puzzle's answer, so whoever solves the
 // puzzle (a person, a cluster, an AI) can sign for the wallet and take what is in it. Nobody judges a solve: the chain does.
 //
-//   seed    = SHA-256( "plaintext/v1/" + id + "/" + answer )     answer written exactly as `canon` below
+//   seed    = SHA-256( "qlock/v1/" + id + "/" + answer )     answer written exactly as `canon` below
 //   wallet  = the Solana (ed25519) keypair from that 32-byte seed
 //
 // Three tracks:
@@ -24,7 +24,7 @@ export function canon(p, answer) {
   if (p.track === 'lattice') return t.split(/[\s,]+/).filter(Boolean).map((v) => mod(parseInt(v, 10), Q)).join(',')
   return BigInt(t.replace(/[\s_,]/g, '')).toString()
 }
-export const seedOf = (id, answer) => sha256(enc(`plaintext/v1/${id}/${answer}`))
+export const seedOf = (id, answer) => sha256(enc(`qlock/v1/${id}/${answer}`))
 export const addressOf = (seed) => bs58.encode(ed25519.getPublicKey(seed))
 
 // is this answer right? Checks the maths first, then that it opens this puzzle's wallet.
