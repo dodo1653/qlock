@@ -171,12 +171,12 @@ window.renderFrame = (t) => {
   if (cur === 's5') {                       // "Twenty-four wallets, locked by the maths quantum will break."
     const k = ei(u / len); cam.position.set(lerp(-6.4, 3.6, k), lerp(3.4, 2.4, k), lerp(6.8, 5.6, k)); lookAt.set(lerp(-1.6, 1.2, k), .2, 0)
     LOCKS.forEach((l, i) => { const rise = eo5((u - .1 - (i % 8) * .06 - Math.floor(i / 8) * .12) / .8); l.position.y = lerp(-.8, 0, rise); l.rotation.y = lerp(.8, .35, rise) })
-    const lit = LOCKS[8]; setOpen(lit, cl((u - 3.0) / .5)); if (u > 3.0) warm.position.set(lit.position.x, .6, lit.position.z + .6), warm.intensity = lerp(0, 9, eo((u - 3) / .4))
+    const lit = LOCKS[12]; setOpen(lit, cl((u - 3.0) / .5)); if (u > 3.0) warm.position.set(lit.position.x, .6, lit.position.z + .6), warm.intensity = lerp(0, 9, eo((u - 3) / .4))
     bokeh.uniforms.focus.value = cam.position.distanceTo(new THREE.Vector3(lookAt.x, 0, 0))
     show('c5'); words2($('c5'), '24 wallets. <span class="dim">One key each.</span>', a + .3, t)
     // row labels follow the rows on screen
     ;['lattice', 'rsa', 'ecdlp'].forEach((n, r) => { const v = new THREE.Vector3(-4.6, .15, (r - 1) * 1.5).project(cam); const el = $('l' + r); el.textContent = n.toUpperCase(); el.style.left = ((v.x + 1) / 2 * W - 150) + 'px'; el.style.top = ((1 - v.y) / 2 * H - 12) + 'px'; el.style.opacity = eo((u - .9 - r * .15) / .5) })
-    if (u > 3.2) { const v = new THREE.Vector3(lit.position.x, 1.1, lit.position.z).project(cam), ch = $('chip'); ch.style.left = ((v.x + 1) / 2 * W - 150) + 'px'; ch.style.top = ((1 - v.y) / 2 * H - 110) + 'px'; ch.style.opacity = eo((u - 3.2) / .4); ch.style.transform = `translateY(${(1 - eo((u - 3.2) / .5)) * 16}px)` }
+    if (u > 3.2) { const v = new THREE.Vector3(lit.position.x, -0.05, lit.position.z + .2).project(cam), ch = $('chip'); ch.style.left = ((v.x + 1) / 2 * W - 150) + 'px'; ch.style.top = ((1 - v.y) / 2 * H + 24) + 'px'; ch.style.opacity = eo((u - 3.2) / .4); ch.style.transform = `translateY(${(1 - eo((u - 3.2) / .5)) * 16}px)` }
   }
   if (cur === 's6') {                       // "Solve one first. The answer is the key." the keyhole flares, the lock opens
     hero.position.set(0, 0, 0); hero.rotation.set(0, lerp(.15, -.15, u / len), 0); setOpen(hero, cl(1 - (u - .2) / .5) * 0 + (u < 1.7 ? 0 : cl((u - 1.7) / .45)))

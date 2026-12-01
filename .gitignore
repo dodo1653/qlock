@@ -17,3 +17,11 @@ film/chk/
 film/*.log
 film/music/
 posts/*chk*.jpg
+film3d/frames/
+film3d/node_modules/
+film3d/st*/
+film3d/chk/
+film3d/*.log
+film3d/*.jpg
+film3d/three/
+film3d/music/
