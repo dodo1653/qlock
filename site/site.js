@@ -76,7 +76,7 @@
   
 
   // CA strip
-  if (C.CA) { $('#ca').textContent = C.CA; const b = $('#caCopy'); b.hidden = false; b.onclick = async () => { try { await navigator.clipboard.writeText(C.CA); b.textContent = 'Copied'; setTimeout(() => (b.textContent = 'Copy'), 1400) } catch {} }; const buy = $('#buy'); buy.textContent = 'Buy on Meteora'; buy.href = `https://www.meteora.ag/dbc/${C.CA}` }
+  if (C.CA) { $('#ca').textContent = C.CA; const b = $('#caCopy'); b.hidden = false; b.onclick = async () => { try { await navigator.clipboard.writeText(C.CA); b.textContent = 'Copied'; setTimeout(() => (b.textContent = 'Copy'), 1400) } catch {} }; const buy = $('#buy'); buy.textContent = "Buy $QLOCK"; buy.href = `https://jup.ag/swap/SOL-${C.CA}`; buy.target = "_blank" }
 
   // ---------------------------------------------------------------- the ladder
   let LADDER = [], BAL = {}, SOLVED = {}, filter = 'all', selected = 'rsa-64'

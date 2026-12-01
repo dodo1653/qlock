@@ -1,0 +1,4 @@
+frame 0/360 t=18.00 0s
+frame 60/360 t=19.00 12s
+frame 120/360 t=20.00 26s
+TIMEOUT on Runtime.evaluate - stopping; resume with FROM

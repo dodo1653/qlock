@@ -5,7 +5,9 @@
 24 Solana wallets, each locked by the maths a quantum computer is meant to break. Solve one, by hand, by cluster or by AI, and the SOL inside is yours.
 No judge and no form: the answer is the key.
 
-Live: https://useqlock.vercel.app · Spec for models: [`site/llms.txt`](site/llms.txt)
+Live: https://useqlock.vercel.app
+
+$QLOCK: `FAKpadeMFU239T8VweWnofYxNxwX1xKWzcgFW8qdLock` · Spec for models: [`site/llms.txt`](site/llms.txt)
 
 ## The rule
 

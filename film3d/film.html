@@ -1,0 +1,202 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Qlock 3D film</title>
+<!-- Qlock launch film v2: 24 s 1920x1080 60fps, three.js. The glass padlock (the mark) in a dark world. Words everyone used about
+     the quantum news float in depth; a lattice of points is scanned by an amber attack line; the lock snaps open on Q-day; the trap
+     drop lands on the Qlock reveal; 24 locks on a mirror floor, one cracks open; the answer is the key; the end card. No URL.
+     Deterministic: window.renderFrame(t). -->
+<script type="importmap">{ "imports": { "three": "./three/build/three.module.js", "three/addons/": "./three/jsm/" } }</script>
+<style>
+@font-face{font-family:Gambetta;src:url(fonts/gambetta-400.woff2) format("woff2")}
+@font-face{font-family:Inter;src:url(fonts/Inter.ttf);font-weight:100 900}
+@font-face{font-family:GM;src:url(fonts/GeistMono.woff2) format("woff2")}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#05070b;-webkit-font-smoothing:antialiased}
+canvas#gl{position:absolute;inset:0}
+.cap{position:absolute;left:0;right:0;text-align:center;white-space:nowrap;font-family:Gambetta,serif;letter-spacing:-.03em;color:#f3f1ec;text-shadow:0 4px 40px rgba(0,0,0,.6)}
+.w{display:inline-block}
+.dim{color:#8b909c}.amb{color:#f0a640}
+.mono{font-family:GM,monospace;letter-spacing:0}
+.chip{position:absolute;display:flex;align-items:center;gap:12px;height:58px;padding:0 26px;border-radius:99px;background:#f4f2ed;color:#141820;font:500 24px Inter;box-shadow:0 20px 50px -18px #000;white-space:nowrap}
+.chip i{width:26px;height:26px;border-radius:50%;background:#f0a640;display:grid;place-items:center;font-style:normal;font-size:15px;color:#1a1206}
+.lab{position:absolute;font:500 20px GM,monospace;color:#9aa0ad;letter-spacing:.06em;white-space:nowrap}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 48%,transparent 52%,rgba(0,0,0,.6) 100%);pointer-events:none}
+#grain{position:absolute;inset:0;mix-blend-mode:overlay;opacity:.07;pointer-events:none}
+#flash{position:absolute;inset:0;background:#ffd59a;opacity:0;mix-blend-mode:screen;pointer-events:none}
+</style></head><body>
+<canvas id="gl" width="1920" height="1080"></canvas>
+<div class="cap" id="c1" style="top:770px;font-size:120px"></div>
+<div class="cap" id="c2a" style="top:770px;font-size:84px"></div><div class="cap mono" id="c2b" style="top:900px;font-size:24px;color:#9aa0ad;letter-spacing:.1em"></div>
+<div class="cap" id="c3" style="top:120px;font-size:200px"></div>
+<div class="cap" id="c4" style="top:850px;font-size:130px"></div>
+<div class="cap" id="c5" style="top:96px;font-size:84px"></div>
+<div class="lab" id="l0"></div><div class="lab" id="l1"></div><div class="lab" id="l2"></div>
+<div class="chip" id="chip" style="opacity:0"><i>✓</i><span class="mono" style="font-size:22px">rsa-64</span>solved in 0.07 s</div>
+<div class="cap" id="c6a" style="top:110px;font-size:96px"></div><div class="cap mono" id="c6b" style="top:250px;font-size:30px;color:#c9ccd4"></div>
+<div class="cap" id="c7a" style="top:760px;font-size:140px"></div><div class="cap dim" id="c7b" style="top:935px;font-size:46px"></div>
+<div id="vig"></div><canvas id="grain" width="960" height="540"></canvas><div id="flash"></div>
+<script type="module">
+import * as THREE from 'three'
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js'
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js'
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
+import { BokehPass } from 'three/addons/postprocessing/BokehPass.js'
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js'
+import { Reflector } from 'three/addons/objects/Reflector.js'
+
+const W = 1920, H = 1080, DURATION = 24; window.DURATION = DURATION
+const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), lerp = (a, b, k) => a + (b - a) * k
+const eo = (k) => 1 - Math.pow(1 - cl(k), 3), eo5 = (k) => 1 - Math.pow(1 - cl(k), 5), ei = (k) => (k = cl(k), k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2)
+const S = { s1: [0, 4.2], s2: [4.2, 7.6], s3: [7.6, 10.4], s4: [10.4, 13.0], s5: [13.0, 18.0], s6: [18.0, 21.6], s7: [21.6, 24] }
+const on = (k, t) => t >= S[k][0] && t < S[k][1]
+const $ = (i) => document.getElementById(i)
+
+const renderer = new THREE.WebGLRenderer({ canvas: $('gl'), antialias: true, preserveDrawingBuffer: true })
+renderer.setSize(W, H, false); renderer.setPixelRatio(1); renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x05070b); scene.fog = new THREE.Fog(0x05070b, 9, 26)
+const cam = new THREE.PerspectiveCamera(32, W / H, .1, 100)
+const pmrem = new THREE.PMREMGenerator(renderer); scene.environment = pmrem.fromScene(new RoomEnvironment(), .04).texture; scene.environmentIntensity = .9
+const composer = new EffectComposer(renderer); composer.addPass(new RenderPass(scene, cam))
+const bokeh = new BokehPass(scene, cam, { focus: 6, aperture: .0025, maxblur: .012 }); composer.addPass(bokeh)
+const bloom = new UnrealBloomPass(new THREE.Vector2(W, H), .55, .6, .8); composer.addPass(bloom); composer.addPass(new OutputPass())
+
+const AMBER = new THREE.Color(0xf0a640)
+const key1 = new THREE.SpotLight(0xffc98a, 220, 30, .5, .7, 1.6); key1.position.set(-5, 6, 6); scene.add(key1, key1.target)
+const rim = new THREE.PointLight(0x7f9cff, 40, 20, 1.6); rim.position.set(4, 3, -4); scene.add(rim)
+const warm = new THREE.PointLight(0xf0a640, 0, 10, 1.4); warm.position.set(0, .4, 1.6); scene.add(warm)
+
+// ---------------------------------------------------------------- the padlock: glass body, one bent glass tube for the shackle, amber keyhole
+const glass = new THREE.MeshPhysicalMaterial({ color: 0xeef3fb, roughness: .05, metalness: 0, transmission: 1, thickness: .9, ior: 1.5, clearcoat: 1, clearcoatRoughness: .05, attenuationColor: new THREE.Color(0xdfe8ff), attenuationDistance: 3 })
+const amberMat = new THREE.MeshStandardMaterial({ color: 0x1a1206, emissive: AMBER, emissiveIntensity: 2.2 })
+function padlock(s = 1, mat = glass) {
+  const g = new THREE.Group()
+  const body = new THREE.Mesh(new RoundedBoxGeometry(1.6 * s, 1.28 * s, .68 * s, 6, .24 * s), mat); body.position.y = .64 * s; g.add(body)
+  const r = .5 * s, lx = -.5 * s, top = 2.0 * s
+  const path = new THREE.CurvePath()
+  path.add(new THREE.LineCurve3(new THREE.Vector3(lx, 1.0 * s, 0), new THREE.Vector3(lx, top - r, 0)))
+  path.add(new THREE.EllipseCurve(0, top - r, r, r, Math.PI, 0, true).getPoints ? new THREE.CatmullRomCurve3(Array.from({ length: 25 }, (_, i) => { const a = Math.PI - Math.PI * i / 24; return new THREE.Vector3(Math.cos(a) * r, top - r + Math.sin(a) * r, 0) })) : null)
+  path.add(new THREE.LineCurve3(new THREE.Vector3(r, top - r, 0), new THREE.Vector3(r, 1.42 * s, 0)))
+  const tube = new THREE.Mesh(new THREE.TubeGeometry(path, 160, .12 * s, 32, false), mat)
+  const capA = new THREE.Mesh(new THREE.SphereGeometry(.12 * s, 32, 16), mat); capA.position.set(r, 1.42 * s, 0)
+  // the shackle turns about its long (left) leg: a pivot group sits on that leg
+  const pivot = new THREE.Group(); pivot.position.set(lx, 0, 0); tube.position.x = -lx; capA.position.x = r - lx; pivot.add(tube, capA); g.add(pivot)
+  const kh = new THREE.Group(), c = new THREE.Mesh(new THREE.CylinderGeometry(.15 * s, .15 * s, .2 * s, 48), amberMat); c.rotation.x = Math.PI / 2; c.position.y = .78 * s
+  const b = new THREE.Mesh(new THREE.BoxGeometry(.11 * s, .34 * s, .2 * s), amberMat); b.position.y = .52 * s; kh.add(c, b); kh.position.z = .2 * s; g.add(kh)
+  g.userData = { pivot, s, body, kh }
+  return g
+}
+// open: 0 shut (short leg down in the body), 1 open (lifted and swung out)
+function setOpen(lock, k) { const { pivot, s } = lock.userData; pivot.position.y = lerp(-.52 * s, .06 * s, eo5(k)); pivot.rotation.y = lerp(0, -1.1, ei(cl((k - .35) / .65))) }
+
+const hero = padlock(1); scene.add(hero)
+
+// ---------------------------------------------------------------- words everyone used about the news, floating in depth
+const WORDS = ['UNCRACKABLE', 'QUANTUM-SAFE', 'RSA-2048', 'Q-DAY', 'HARVEST NOW, DECRYPT LATER', 'POST-QUANTUM', '256-BIT', 'ML-KEM', 'SHOR\'S ALGORITHM', 'NOT YOUR KEYS', 'BITCOIN IS SAFE', 'LATTICE']
+function textPlane(txt, size = 64, color = '#e8eaef', font = 'GM') {
+  const c = document.createElement('canvas'), x = c.getContext('2d'); x.font = `500 ${size}px ${font}`; const w = Math.ceil(x.measureText(txt).width) + 40
+  c.width = w; c.height = size + 40; x.font = `500 ${size}px ${font}`; x.fillStyle = color; x.textBaseline = 'middle'; x.fillText(txt, 20, c.height / 2)
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w / 220, c.height / 220), new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, fog: true }))
+  return m
+}
+const words = new THREE.Group(); scene.add(words)
+const WPOS = [[-4.2, 2.4, -3], [3.9, 2.9, -5], [-5.6, -.4, -6], [4.8, .4, -2.5], [-2.8, 3.6, -8], [2.4, -1.4, -4.5], [-4.4, -2.1, -3.5], [5.6, 2.0, -9], [-6.4, 1.2, -10], [1.0, 3.9, -6.5], [3.4, -2.6, -8], [-1.6, -2.9, -7]]
+WORDS.forEach((w, i) => { const m = textPlane(w, 60, i === 0 ? '#f0a640' : '#dfe2e8'); m.position.set(...WPOS[i]); m.userData.ph = i * 1.7; words.add(m) })
+
+// ---------------------------------------------------------------- the lattice: points in a grid, an amber plane of attack sweeps through
+const N = [16, 9, 9], SP = .55, lattice = new THREE.InstancedMesh(new THREE.SphereGeometry(.045, 12, 8), new THREE.MeshStandardMaterial({ color: 0x3a4152, emissive: 0xffffff, emissiveIntensity: .04, roughness: .5 }), N[0] * N[1] * N[2])
+const LP = []; { const d = new THREE.Object3D(); let i = 0; for (let a = 0; a < N[0]; a++) for (let b = 0; b < N[1]; b++) for (let c = 0; c < N[2]; c++) { const p = new THREE.Vector3((a - N[0] / 2) * SP + (b % 2) * .12, (b - N[1] / 2) * SP, (c - N[2] / 2) * SP - 2); LP.push(p); d.position.copy(p); d.updateMatrix(); lattice.setMatrixAt(i++, d.matrix) } }
+lattice.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(LP.length * 3).fill(1), 3); scene.add(lattice)
+const scanMat = new THREE.MeshBasicMaterial({ color: AMBER, transparent: true, opacity: .18, side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending })
+const scan = new THREE.Mesh(new THREE.PlaneGeometry(6, 6), scanMat); scan.rotation.y = Math.PI / 2; scene.add(scan)
+
+// ---------------------------------------------------------------- the ladder: 24 locks on a mirror floor
+const mirror = new Reflector(new THREE.PlaneGeometry(60, 60), { textureWidth: 1024, textureHeight: 576, color: 0x1b1d24 }); mirror.rotation.x = -Math.PI / 2; mirror.position.y = 0; scene.add(mirror)
+const floorDim = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), new THREE.MeshBasicMaterial({ color: 0x05070b, transparent: true, opacity: .55, depthWrite: false })); floorDim.rotation.x = -Math.PI / 2; floorDim.position.y = .002; scene.add(floorDim)
+const ladder = new THREE.Group(); scene.add(ladder); const LOCKS = []
+for (let row = 0; row < 3; row++) for (let i = 0; i < 8; i++) { const l = padlock(.34); l.position.set((i - 3.5) * 1.05, 0, (row - 1) * 1.5); setOpen(l, 0); ladder.add(l); LOCKS.push(l) }
+
+// grain
+const G = $('grain').getContext('2d'), tiles = []
+for (let n = 0; n < 6; n++) { const c = document.createElement('canvas'); c.width = 960; c.height = 540; const x = c.getContext('2d'), d = x.createImageData(960, 540); for (let i = 0; i < d.data.length; i += 4) { const v = 128 + (Math.random() - .5) * 200; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255 } x.putImageData(d, 0, 0); tiles.push(c) }
+
+// DOM captions: words rise out of blur, 70ms apart
+function words2(el, html, t0, t, gap = .07, dur = .6) {
+  if (el.dataset.src !== html) { el.dataset.src = html; let i = 0; el.innerHTML = html.replace(/(<[^>]+>)|([^\s<]+)/g, (m, tag, w) => tag ? tag : `<span class="w" data-i="${i++}">${w}</span>`) }
+  el.querySelectorAll('.w').forEach((w) => { const k = eo((t - t0 - (+w.dataset.i) * gap) / dur); w.style.opacity = k; w.style.transform = `translateY(${(1 - k) * .3}em)`; w.style.filter = `blur(${(1 - k) * 10}px)` })
+}
+const hide = (...ids) => ids.forEach((i) => ($(i).style.opacity = 0))
+const show = (...ids) => ids.forEach((i) => ($(i).style.opacity = 1))
+const lookAt = new THREE.Vector3()
+
+window.renderFrame = (t) => {
+  G.drawImage(tiles[Math.round(t * 60) % 6], 0, 0); $('flash').style.opacity = 0
+  const cur = Object.keys(S).find((k) => on(k, t)) || 's7', [a, b] = S[cur], u = t - a, len = b - a
+  ;['c1', 'c2a', 'c2b', 'c3', 'c4', 'c5', 'l0', 'l1', 'l2', 'chip', 'c6a', 'c6b', 'c7a', 'c7b'].forEach((i) => ($(i).style.opacity = 0))
+  hero.visible = ['s1', 's3', 's4', 's6', 's7'].includes(cur); words.visible = cur === 's1'; lattice.visible = scan.visible = cur === 's2'
+  ladder.visible = cur === 's5'; mirror.visible = floorDim.visible = ['s5', 's6'].includes(cur)
+  scene.fog.near = 9; scene.fog.far = 26; warm.intensity = 0; floorDim.material.opacity = ['s4', 's7'].includes(cur) ? .9 : .55; bloom.strength = .55; bokeh.uniforms.aperture.value = .0025
+
+  if (cur === 's1') {                       // "They told you crypto was uncrackable."
+    hero.position.set(0, -1.2, 0); hero.rotation.set(0, lerp(-.5, .35, ei(u / len)), 0); setOpen(hero, 0)
+    const d = lerp(11, 8.6, ei(u / len)); cam.position.set(Math.sin(lerp(-.25, .2, u / len)) * d, lerp(1.4, .9, u / len), Math.cos(lerp(-.25, .2, u / len)) * d); lookAt.set(0, -.2, 0)
+    words.children.forEach((m, i) => { const k = eo((u - .1 - i * .12) / .9); m.material.opacity = k * (i === 0 ? 1 : .55); m.position.y = WPOS[i][1] + Math.sin(t * .6 + m.userData.ph) * .08; m.lookAt(cam.position) })
+    bokeh.uniforms.focus.value = cam.position.length(); bokeh.uniforms.aperture.value = .004
+    show('c1'); words2($('c1'), 'They told you it was <span class="amb">uncrackable.</span>', .5, t)
+  }
+  if (cur === 's2') {                       // "Then an AI found a new quantum attack."
+    const sweep = lerp(-5, 5, ei((u - .3) / 2.6)); scan.position.set(sweep, 0, -2)
+    const col = lattice.instanceColor
+    LP.forEach((p, i) => { const d = Math.abs(p.x - sweep), hit = p.x < sweep ? .55 : 0, k = Math.max(0, 1 - d / .6); col.setXYZ(i, .7 + k * 4 + hit * 1.6, .7 + k * 2 + hit * .7, .8 - k * .5 - hit * .5) }); col.needsUpdate = true
+    cam.position.set(lerp(-3.4, 2.8, ei(u / len)), lerp(1.6, .8, u / len), lerp(5.6, 4.8, u / len)); lookAt.set(0, 0, -2); bloom.strength = .5; scene.fog.near = 4; scene.fog.far = 12
+    bokeh.uniforms.focus.value = cam.position.distanceTo(new THREE.Vector3(0, 0, -2))
+    show('c2a', 'c2b'); words2($('c2a'), 'Then an AI found <span class="amb">a new quantum attack.</span>', a + .25, t); words2($('c2b'), 'NOV 30 · LATTICE CRYPTOGRAPHY · THE MATHS INSIDE ML-KEM', a + 1.2, t, .03, .5)
+  }
+  if (cur === 's3') {                       // "Q-day is the day the locks break." the shackle springs open
+    hero.position.set(0, -1.25, 0); hero.rotation.set(0, lerp(.6, -.1, ei(u / len)), 0)
+    const pop = cl((u - 1.55) / .5); setOpen(hero, pop); if (u > 1.55 && u < 1.62) $('flash').style.opacity = .35
+    const d = lerp(6.4, 5.6, u / len); cam.position.set(Math.sin(.3) * d, 1.1, Math.cos(.3) * d); lookAt.set(0, .2, 0)
+    hero.position.x = u > 1.55 && u < 1.9 ? Math.sin(u * 140) * .03 * (1 - (u - 1.55) / .35) : 0
+    warm.intensity = lerp(0, 30, eo((u - 1.5) / .4)); bokeh.uniforms.focus.value = d
+    show('c3'); words2($('c3'), 'Q-day.', a + .2, t, .1, .7)
+  }
+  if (cur === 's4') {                       // the drop: "So we built Qlock."
+    hero.position.set(0, 0, 0); setOpen(hero, 1); hero.rotation.set(0, lerp(-.9, .25, eo5(u / 1.6)) + u * .05, 0)
+    const d = lerp(9.5, 7.4, eo5(u / 1.4)); cam.position.set(Math.sin(-.18) * d, lerp(2.6, 1.5, eo5(u / 1.4)), Math.cos(-.18) * d); lookAt.set(0, .55, 0)
+    warm.intensity = 26; bloom.strength = .75; if (u < .06) $('flash').style.opacity = .5
+    bokeh.uniforms.focus.value = d
+    show('c4'); words2($('c4'), 'Qlock', a + .35, t, .1, .8)
+  }
+  if (cur === 's5') {                       // "Twenty-four wallets, locked by the maths quantum will break."
+    const k = ei(u / len); cam.position.set(lerp(-6.4, 3.6, k), lerp(3.4, 2.4, k), lerp(6.8, 5.6, k)); lookAt.set(lerp(-1.6, 1.2, k), .2, 0)
+    LOCKS.forEach((l, i) => { const rise = eo5((u - .1 - (i % 8) * .06 - Math.floor(i / 8) * .12) / .8); l.position.y = lerp(-.8, 0, rise); l.rotation.y = lerp(.8, .35, rise) })
+    const lit = LOCKS[8]; setOpen(lit, cl((u - 3.0) / .5)); if (u > 3.0) warm.position.set(lit.position.x, .6, lit.position.z + .6), warm.intensity = lerp(0, 9, eo((u - 3) / .4))
+    bokeh.uniforms.focus.value = cam.position.distanceTo(new THREE.Vector3(lookAt.x, 0, 0))
+    show('c5'); words2($('c5'), '24 wallets. <span class="dim">One key each.</span>', a + .3, t)
+    // row labels follow the rows on screen
+    ;['lattice', 'rsa', 'ecdlp'].forEach((n, r) => { const v = new THREE.Vector3(-4.6, .15, (r - 1) * 1.5).project(cam); const el = $('l' + r); el.textContent = n.toUpperCase(); el.style.left = ((v.x + 1) / 2 * W - 150) + 'px'; el.style.top = ((1 - v.y) / 2 * H - 12) + 'px'; el.style.opacity = eo((u - .9 - r * .15) / .5) })
+    if (u > 3.2) { const v = new THREE.Vector3(lit.position.x, 1.1, lit.position.z).project(cam), ch = $('chip'); ch.style.left = ((v.x + 1) / 2 * W - 150) + 'px'; ch.style.top = ((1 - v.y) / 2 * H - 110) + 'px'; ch.style.opacity = eo((u - 3.2) / .4); ch.style.transform = `translateY(${(1 - eo((u - 3.2) / .5)) * 16}px)` }
+  }
+  if (cur === 's6') {                       // "Solve one first. The answer is the key." the keyhole flares, the lock opens
+    hero.position.set(0, 0, 0); hero.rotation.set(0, lerp(.15, -.15, u / len), 0); setOpen(hero, cl(1 - (u - .2) / .5) * 0 + (u < 1.7 ? 0 : cl((u - 1.7) / .45)))
+    hero.userData.kh.children.forEach((m) => (m.material.emissiveIntensity = lerp(2.2, 7, eo((u - 1.2) / .6))))
+    const d = lerp(6.6, 5.6, ei(u / len)); cam.position.set(0, 1.0, d); lookAt.set(0, 1.5, 0); warm.intensity = lerp(8, 30, eo((u - 1.3) / .6))
+    bokeh.uniforms.focus.value = d; if (u > 1.7 && u < 1.76) $('flash').style.opacity = .3
+    show('c6a', 'c6b'); words2($('c6a'), 'The answer <span class="amb">is the key.</span>', a + .9, t); words2($('c6b'), 'seed = sha256(id + answer)  ·  wallet = keypair(seed)', a + 1.5, t, .02, .5)
+  }
+  if (cur === 's7') {                       // end card
+    hero.userData.kh.children.forEach((m) => (m.material.emissiveIntensity = 2.6))
+    hero.position.set(0, .35, 0); setOpen(hero, 1); hero.rotation.set(0, lerp(-.35, .15, ei(u / len)), 0)
+    const d = lerp(8.4, 7.8, u / len); cam.position.set(0, 1.4, d); lookAt.set(0, .55, 0); warm.intensity = 18
+    bokeh.uniforms.focus.value = d
+    show('c7a', 'c7b'); words2($('c7a'), 'Qlock', a + .25, t, .1, .8); words2($('c7b'), 'Break the maths before quantum does.', a + .8, t)
+    document.body.style.opacity = 1 - cl((t - (DURATION - .6)) / .6)
+  } else document.body.style.opacity = 1
+  cam.lookAt(lookAt); composer.render()
+}
+;(async () => { await document.fonts.load('400 100px Gambetta'); await document.fonts.load('500 40px GM'); await document.fonts.load('500 20px Inter'); await document.fonts.ready
+  words.clear(); WORDS.forEach((w, i) => { const m = textPlane(w, 60, i === 0 ? '#f0a640' : '#dfe2e8'); m.position.set(...WPOS[i]); m.userData.ph = i * 1.7; words.add(m) })
+  window.renderFrame(0); window.READY = true })()
+</script>
+</body></html>

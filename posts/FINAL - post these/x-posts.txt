@@ -16,7 +16,7 @@ Anthropic's AI just found a new quantum attack on lattice crypto. How close is Q
 
 We built the scoreboard: 24 wallets locked by the maths quantum will break. Crack one, keep the SOL.
 
-CA: <CA>
+CA: FAKpadeMFU239T8VweWnofYxNxwX1xKWzcgFW8qdLock
 
 useqlock.vercel.app
 
