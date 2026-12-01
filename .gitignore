@@ -11,3 +11,9 @@ brand/*.cjs
 serve.mjs
 redirect/
 .vercel-useplaintext/
+film/frames/
+film/st*/
+film/chk/
+film/*.log
+film/music/
+posts/*chk*.jpg

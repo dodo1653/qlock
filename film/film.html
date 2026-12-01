@@ -1,0 +1,172 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Qlock film</title>
+<!-- Qlock launch film, 30 s 1920x1080 60fps, in Soldify's film language: Gambetta words rising out of blur over a warm horizon glow,
+     a light card list, a drawn underline, the glass mark card, beams crossing behind the ladder card while the words split around it,
+     floating pill chips, a sliding tile row, the end card. Deterministic: window.renderFrame(t). No URL. -->
+<style>
+@font-face{font-family:Gambetta;src:url(/site/fonts/gambetta-400.woff2) format("woff2");font-weight:400}
+@font-face{font-family:Gambetta;src:url(/site/fonts/gambetta-300.woff2) format("woff2");font-weight:300}
+@font-face{font-family:Inter;src:url(/site/fonts/Inter.ttf);font-weight:100 900}
+@font-face{font-family:GM;src:url(/site/fonts/GeistMono.woff2) format("woff2")}
+:root{--navy:#0a0d14;--amber:#f0a640;--cream:#eceae4;--ink:#141820}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden;background:var(--navy);font-family:Inter,sans-serif;-webkit-font-smoothing:antialiased}
+.sc{position:absolute;inset:0;display:none;overflow:hidden}
+.glow{position:absolute;left:50%;bottom:0;width:2400px;height:1000px;translate:-50% 50%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,236,205,.95),rgba(255,184,92,.85) 18%,rgba(240,140,40,.45) 42%,rgba(200,90,20,.12) 70%,transparent);filter:blur(28px)}
+.serif{font-family:Gambetta,serif;font-weight:400;letter-spacing:-.025em;color:#f3f1ec}
+.line{position:absolute;left:0;right:0;text-align:center;white-space:nowrap}
+.w{display:inline-block;will-change:transform,filter,opacity}
+.dim{color:#8b909c}.amb{color:var(--amber)}
+.ink{color:var(--ink)}
+/* light card list */
+.lcard{position:absolute;left:50%;top:50%;translate:-50% -50%;padding:30px 44px 34px;border-radius:22px;background:#dfdcd5;box-shadow:0 30px 60px -30px rgba(0,0,0,.25)}
+.lcard .cap{font:400 22px Inter;color:#7d808a;text-align:center;margin-bottom:14px}
+.li{display:flex;align-items:center;gap:22px;height:78px;font:400 56px Gambetta,serif;letter-spacing:-.02em;color:var(--ink)}
+.li i{width:56px;height:56px;border-radius:14px;background:var(--ink);display:grid;place-items:center}
+.li svg{width:30px;height:30px}
+/* mark card */
+.mcard{position:absolute;left:50%;width:640px;height:380px;translate:-50% 0;border-radius:26px;background:radial-gradient(70% 80% at 50% 40%,#1a2030,#0a0d14);box-shadow:0 40px 80px -30px #000,inset 0 0 0 1px rgba(255,255,255,.08);overflow:hidden}
+.mcard img{position:absolute;left:50%;top:44%;width:300px;translate:-50% -50%;mix-blend-mode:screen;-webkit-mask-image:radial-gradient(closest-side,#000 62%,transparent 98%);mask-image:radial-gradient(closest-side,#000 62%,transparent 98%)}
+.mcard .bl{position:absolute;left:30px;bottom:24px;font:600 26px Inter;color:#fff}.mcard .br{position:absolute;right:30px;bottom:26px;font:400 22px Inter;color:#8b909c}
+/* beams + ladder card */
+.beam{position:absolute;background:linear-gradient(90deg,transparent,rgba(240,166,64,.95) 18%,#ffd59a 50%,rgba(240,166,64,.95) 82%,transparent);box-shadow:0 0 40px rgba(240,166,64,.6)}
+.lad{position:absolute;left:50%;top:50%;width:620px;border-radius:22px;background:#121722;box-shadow:0 50px 100px -30px #000,inset 0 0 0 1px rgba(255,255,255,.09);padding:26px 28px}
+.lad .hd{display:flex;align-items:center;gap:12px;font:600 22px Inter;color:#fff;margin-bottom:16px}.lad .hd img{width:34px}
+.lad .r{display:flex;align-items:center;justify-content:space-between;height:66px;padding:0 18px;border-radius:14px;border:1px solid rgba(255,255,255,.08);margin-top:10px;font:500 24px GM,monospace;color:#f3f1ec}
+.lad .r span{font:500 18px Inter;padding:6px 14px;border-radius:99px;background:rgba(240,166,64,.14);color:#ffc472}
+.lad .ft{font:400 18px Inter;color:#6c717c;text-align:right;margin-top:14px}
+/* pill chips */
+.chip{position:absolute;display:flex;align-items:center;gap:12px;height:62px;padding:0 28px;border-radius:99px;background:#fff;color:var(--ink);font:500 26px Inter;box-shadow:0 20px 40px -18px rgba(0,0,0,.6);white-space:nowrap}
+.chip b{font:500 24px GM,monospace}
+.dot{position:absolute;width:10px;height:10px;border-radius:50%;background:var(--amber)}
+/* tiles */
+.tile{position:absolute;top:50%;width:124px;height:124px;margin-top:-62px;border-radius:30px;background:#f4f2ed;display:grid;place-items:center;box-shadow:0 20px 40px -20px rgba(0,0,0,.6)}
+.tile svg{width:64px;height:64px}
+#grain{position:absolute;inset:0;mix-blend-mode:overlay;opacity:.06;pointer-events:none}
+</style></head><body>
+
+<div class="sc" id="s1"><div class="glow" id="g1"></div><div class="line serif" style="top:400px;font-size:104px" id="s1a"></div><div class="line serif" style="top:540px;font-size:104px" id="s1b"></div></div>
+
+<div class="sc" id="s2" style="background:var(--cream)">
+  <div class="lcard" id="lc"><div class="cap">It guards</div>
+    <div class="li" id="li0"><i><svg viewBox="0 0 24 24" fill="none" stroke="#f4f2ed" stroke-width="1.8" stroke-linecap="round"><path d="M3 9.5 12 4l9 5.5M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg></i>Your bank</div>
+    <div class="li" id="li1"><i><svg viewBox="0 0 24 24" fill="none" stroke="#f4f2ed" stroke-width="1.8" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg></i>Your messages</div>
+    <div class="li" id="li2"><i><svg viewBox="0 0 24 24" fill="none" stroke="#f0a640" stroke-width="1.8" stroke-linejoin="round"><path d="M3 7h16a2 2 0 0 1 2 2v9H3zM3 7l13-3v3"/><circle cx="16.5" cy="12.5" r="1.4" fill="#f0a640"/></svg></i>Your wallet</div>
+  </div>
+  <div class="line serif ink" style="top:760px;font-size:76px" id="s2a"></div>
+</div>
+
+<div class="sc" id="s3"><div class="line serif" style="top:400px;font-size:104px" id="s3a"></div><div class="line serif" style="top:540px;font-size:104px" id="s3b"></div><div id="ul" style="position:absolute;height:5px;border-radius:3px;background:var(--amber)"></div></div>
+
+<div class="sc" id="s4" style="background:var(--cream)">
+  <div class="mcard" id="mc" style="top:170px"><img src="/site/img/mark-512.png" id="mimg"><div class="bl">Qlock</div><div class="br">$QLOCK</div></div>
+  <div class="line serif ink" style="top:640px;font-size:96px" id="s4a"></div><div class="line serif ink" style="top:760px;font-size:96px" id="s4b"></div>
+</div>
+
+<div class="sc" id="s5">
+  <div class="beam" id="bh" style="left:0;right:0;top:532px;height:16px"></div>
+  <div class="beam" id="bv" style="top:0;bottom:0;left:952px;width:16px;background:linear-gradient(180deg,transparent,rgba(240,166,64,.95) 18%,#ffd59a 50%,rgba(240,166,64,.95) 82%,transparent)"></div>
+  <div class="serif" id="s5a" style="position:absolute;left:150px;top:150px;font-size:150px"></div>
+  <div class="serif" id="s5b" style="position:absolute;right:150px;bottom:140px;font-size:150px;text-align:right"></div>
+  <div class="lad" id="lad"><div class="hd"><img src="/site/img/mark-64.png">The ladder</div>
+    <div class="r">lattice-128<span>Open</span></div><div class="r">rsa-400<span>Open</span></div><div class="r">ecdlp-96<span>Open</span></div>
+    <div class="ft">24 wallets · 3 tracks · 8 rungs each</div></div>
+</div>
+
+<div class="sc" id="s6"><div class="glow" id="g6" style="opacity:.5"></div><div class="line serif" style="top:470px;font-size:110px" id="s6a"></div>
+  <div class="chip" id="c0" style="left:150px;top:150px"><b>rsa-64</b>· solved</div>
+  <div class="chip" id="c1" style="right:200px;top:250px">The answer is the key</div>
+  <div class="chip" id="c2" style="left:260px;bottom:240px">SOL to your wallet</div>
+  <div class="chip" id="c3" style="right:170px;bottom:150px"><b>lattice-128</b>· open</div>
+  <div class="dot" id="d0" style="left:120px;top:120px"></div><div class="dot" id="d1" style="right:180px;top:410px"></div><div class="dot" id="d2" style="left:600px;bottom:200px"></div>
+</div>
+
+<div class="sc" id="s7">
+  <div class="serif" id="s7a" style="position:absolute;top:470px;font-size:96px;white-space:nowrap"></div>
+  <div class="tile" id="t0"><svg viewBox="0 0 24 24" fill="none" stroke="#141820" stroke-width="1.6" stroke-linecap="round"><path d="M14.5 4.5l5 5L9 20H4v-5z"/><path d="M12.5 6.5l5 5"/></svg></div>
+  <div class="tile" id="t1"><svg viewBox="0 0 24 24" fill="none" stroke="#141820" stroke-width="1.6"><rect x="4" y="3.5" width="16" height="5" rx="1"/><rect x="4" y="9.5" width="16" height="5" rx="1"/><rect x="4" y="15.5" width="16" height="5" rx="1"/><circle cx="7" cy="6" r=".8" fill="#141820"/><circle cx="7" cy="12" r=".8" fill="#141820"/><circle cx="7" cy="18" r=".8" fill="#141820"/></svg></div>
+  <div class="tile" id="t2"><svg viewBox="0 0 24 24" fill="#f0a640"><path d="M12 2.5l1.9 6.1 6.1 1.9-6.1 1.9L12 18.5l-1.9-6.1L4 10.5l6.1-1.9z"/><path d="M19 15l.8 2.2 2.2.8-2.2.8L19 21l-.8-2.2-2.2-.8 2.2-.8z"/></svg></div>
+  <div class="line serif" style="top:640px;font-size:60px" id="s7b"></div>
+</div>
+
+<div class="sc" id="s8"><div class="glow" id="g8"></div>
+  <img id="emark" src="/site/img/mark-512.png" style="position:absolute;left:50%;top:230px;width:260px;translate:-50% 0;mix-blend-mode:screen;-webkit-mask-image:radial-gradient(closest-side,#000 62%,transparent 98%);mask-image:radial-gradient(closest-side,#000 62%,transparent 98%)">
+  <div class="line serif" style="top:500px;font-size:150px" id="s8a"></div>
+  <div class="line serif dim" style="top:690px;font-size:52px" id="s8b"></div>
+</div>
+<canvas id="grain" width="960" height="540"></canvas>
+
+<script>
+const $ = (i) => document.getElementById(i), cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), lerp = (a, b, k) => a + (b - a) * k
+const eo = (k) => 1 - Math.pow(1 - cl(k), 3), ei = (k) => (k = cl(k), k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2), eo5 = (k) => 1 - Math.pow(1 - cl(k), 5)
+const DURATION = 30; window.DURATION = DURATION
+const S = { s1: [0, 3.0], s2: [3.0, 6.4], s3: [6.4, 9.6], s4: [9.6, 12.6], s5: [12.6, 17.0], s6: [17.0, 20.4], s7: [20.4, 24.6], s8: [24.6, 30] }
+// words: rise .34em out of a 10px blur, 62ms apart, like the site's hero
+function words(el, html, t0, t, gap = 0.075, dur = 0.65) {
+  if (el.dataset.src !== html) { el.dataset.src = html; let i = 0; el.innerHTML = html.replace(/(<[^>]+>)|([^\s<]+)/g, (m, tag, w) => tag ? tag : `<span class="w" data-i="${i++}">${w}</span>`) }
+  el.querySelectorAll('.w').forEach((w) => { const k = eo((t - t0 - (+w.dataset.i) * gap) / dur); w.style.opacity = k; w.style.transform = `translateY(${(1 - k) * 0.34}em)`; w.style.filter = `blur(${(1 - k) * 10}px)` })
+}
+const fade = (el, k) => { el.style.opacity = cl(k) }
+const G = $('grain').getContext('2d'), tiles = []
+for (let n = 0; n < 6; n++) { const c = document.createElement('canvas'); c.width = 960; c.height = 540; const x = c.getContext('2d'), d = x.createImageData(960, 540); for (let i = 0; i < d.data.length; i += 4) { const v = 128 + (Math.random() - .5) * 200; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255 } x.putImageData(d, 0, 0); tiles.push(c) }
+
+window.renderFrame = (t) => {
+  G.drawImage(tiles[Math.round(t * 60) % 6], 0, 0)
+  let cur = 's1'; for (const k in S) if (t >= S[k][0] && t < S[k][1]) cur = k
+  if (t >= DURATION) cur = 's8'
+  for (const k in S) $(k).style.display = k === cur ? 'block' : 'none'
+  const [a, b] = S[cur], u = t - a, len = b - a
+  if (cur === 's1') {
+    $('g1').style.height = lerp(500, 1100, eo(u / 2.6)) + 'px'; $('g1').style.opacity = lerp(.2, 1, eo(u / 1.6))
+    words($('s1a'), 'Every lock on the internet', 0.25, t); words($('s1b'), '<span class="dim">is a maths problem.</span>', 1.15, t)
+    document.body.style.transform = `scale(${lerp(1, 1.03, u / len)})`
+  }
+  if (cur === 's2') {
+    document.body.style.transform = 'none'
+    const card = $('lc'); card.style.transform = `translateY(${lerp(0, -150, ei((u - 1.9) / .7))}px) scale(${lerp(.94, 1, eo(u / .5))})`
+    ;['li0', 'li1', 'li2'].forEach((id, i) => { const k = eo((u - .25 - i * .42) / .5); $(id).style.opacity = k; $(id).style.transform = `translateY(${(1 - k) * 14}px)`; $(id).style.filter = `blur(${(1 - k) * 6}px)` })
+    $('lc').style.height = ''
+    words($('s2a'), 'and quantum computers <span class="amb">are coming for it.</span>', a + 2.1, t)
+  }
+  if (cur === 's3') {
+    words($('s3a'), 'This week, an AI found', a + 0.15, t); words($('s3b'), '<span class="dim">a new way to attack one.</span>', a + 0.95, t)
+    const ws = $('s3a').querySelectorAll('.w'); if (ws.length > 3) { const r1 = ws[2].getBoundingClientRect(), r2 = ws[3].getBoundingClientRect(), k = ei((u - 1.6) / .7); const ul = $('ul'); ul.style.left = r1.left + 'px'; ul.style.top = (r1.bottom + 4) + 'px'; ul.style.width = ((r2.right - r1.left) * k) + 'px' }
+    document.body.style.transform = `scale(${lerp(1, 1.025, u / len)})`
+  }
+  if (cur === 's4') {
+    document.body.style.transform = 'none'
+    const k = eo5(u / .9); $('mc').style.transform = `translateY(${(1 - k) * 60}px) scale(${lerp(.9, 1, k)})`; $('mc').style.opacity = k
+    $('mimg').style.transform = `rotate(${lerp(-8, 4, ei(u / len))}deg) scale(${lerp(.92, 1.04, ei(u / len))})`
+    words($('s4a'), 'Introducing Qlock', a + .7, t); words($('s4b'), '<span class="dim">for people who break codes</span>', a + 1.5, t)
+  }
+  if (cur === 's5') {
+    const kb = eo5(u / .6); $('bh').style.transform = `scaleX(${kb})`; $('bv').style.transform = `scaleY(${kb})`
+    const kc = eo5((u - .15) / .8); $('lad').style.transform = `translate(-50%,-50%) translateY(${(1 - kc) * 80}px) scale(${lerp(.92, 1, kc)})`; $('lad').style.opacity = kc
+    $('lad').querySelectorAll('.r').forEach((r, i) => { const k = eo((u - .6 - i * .2) / .5); r.style.opacity = k; r.style.transform = `translateX(${(1 - k) * 30}px)` })
+    words($('s5a'), '24 wallets.', a + .55, t); words($('s5b'), '<span class="dim">One key each.</span>', a + 1.7, t)
+    const drift = ei(u / len); $('s5a').style.transform = `translateX(${lerp(0, -30, drift)}px)`; $('s5b').style.transform = `translateX(${lerp(0, 30, drift)}px)`
+  }
+  if (cur === 's6') {
+    $('g6').style.height = '700px'
+    words($('s6a'), 'Solve one first.', a + .2, t)
+    ;['c0', 'c1', 'c2', 'c3'].forEach((id, i) => { const k = eo5((u - .55 - i * .38) / .7), f = Math.sin((t + i) * 1.3) * 6; $(id).style.opacity = k; $(id).style.transform = `translateY(${(1 - k) * 40 + f}px) scale(${lerp(.9, 1, k)})` })
+    ;['d0', 'd1', 'd2'].forEach((id, i) => { const k = eo((u - .9 - i * .3) / .4); $(id).style.opacity = k; $(id).style.transform = `scale(${k})` })
+  }
+  if (cur === 's7') {
+    const W = 1920, tilesX = [0, 1, 2], txt = $('s7a')
+    words(txt, 'Solve it by', a + .1, t)
+    const tw = txt.getBoundingClientRect().width || 520, total = tw + 30 + 3 * 124 + 2 * 26, slide = ei((u - .35) / 1.4), x0 = lerp(W / 2 - tw / 2, (W - total) / 2, slide)
+    txt.style.left = x0 + 'px'
+    tilesX.forEach((i) => { const k = eo5((u - .55 - i * .32) / .7), tx = x0 + tw + 30 + i * 150; const el = $('t' + i); el.style.left = (tx + (1 - k) * 260) + 'px'; el.style.opacity = k; el.style.transform = `scale(${lerp(.7, 1, k)})` })
+    words($('s7b'), '<span class="dim">hand, cluster or AI,</span> before the qubits do.', a + 2.0, t)
+  }
+  if (cur === 's8') {
+    const g = $('g8'); g.style.height = lerp(400, 1000, eo(u / 2.4)) + 'px'; g.style.opacity = lerp(.3, 1, eo(u / 1.2))
+    const k = eo5(u / 1.1); $('emark').style.opacity = k; $('emark').style.transform = `translateY(${(1 - k) * 40}px) scale(${lerp(.85, 1, k)})`; $('emark').style.filter = `blur(${(1 - k) * 8}px)`
+    words($('s8a'), 'Qlock', a + .35, t, .09, .8); words($('s8b'), 'Break the maths before quantum does.', a + 1.0, t)
+    const out = cl((t - (DURATION - .7)) / .7); document.body.style.opacity = 1 - out
+  } else document.body.style.opacity = 1
+}
+;(async () => { await document.fonts.load('400 100px Gambetta'); await document.fonts.load('500 20px Inter'); await document.fonts.ready; await Promise.all([...document.images].map((i) => i.complete ? 0 : new Promise((o) => (i.onload = i.onerror = o)))); window.renderFrame(0); window.READY = true })()
+</script>
+</body></html>

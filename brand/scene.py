@@ -123,8 +123,8 @@ def laptop_screen(objs):
                 b.inputs['Emission Strength'].default_value = 0.9; o.material_slots[i].material = m
                 print('SCREEN', o.name, ms.name)
 
-if SHOT == 'hero':
-    plane('table', (6, 4), (0, 0.2, 0), mat=wood); plane('wall', (8, 4), (0, 1.9, 1.2), rot=(90, 0, 0), mat=wall)
+if SHOT in ('hero', 'herotall'):
+    plane('table', (6, 4), (0, 0.2, 0), mat=wood); plane('wall', (12, 8), (0, 1.9, 3.0), rot=(90, 0, 0), mat=wall)
     _, lap = imp('classic_laptop', (-0.98, 0.3, 0), (0, 0, 26)); laptop_screen(lap)
     lr, lamp = imp('desk_lamp_arm_01', (-1.5, 0.62, 0), (0, 0, -35)); recolor(lamp, 0.12, 0.35)
     imp('circuit_board', (-0.5, -0.22, 0), (0, 0, 14))
@@ -136,8 +136,10 @@ if SHOT == 'hero':
     light('AREA', (1.4, -1.0, 1.3), 22, (1.0, 0.8, 0.6), 1.0, aim=(1.0, 0.35, 0.25))
     light('AREA', (0, 1.7, 1.5), 30, (0.5, 0.62, 1.0), 3.5, aim=(0, 0, 0))
     world('studio_small_08', 0.03)
-    camera((0, -1.95, 0.42), (0, 0.3, 0.2), 32, focus=2.2, fstop=2.0)
-    S.render.resolution_x, S.render.resolution_y = (2400, 1160)
+    if SHOT == 'hero':
+        camera((0, -1.95, 0.42), (0, 0.3, 0.2), 32, focus=2.2, fstop=2.0); S.render.resolution_x, S.render.resolution_y = (2400, 1160)
+    else:
+        camera((0, -2.15, 0.5), (0, 0.3, 0.52), 24, focus=2.3, fstop=2.2); S.render.resolution_x, S.render.resolution_y = (2400, 1700)
 
 
 if SHOT == 'board':        # lattice track: the circuit board, macro, amber raking light

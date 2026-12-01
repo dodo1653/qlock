@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,29 +12,30 @@
 <meta property="og:image" content="https://useqlock.vercel.app/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/fonts/gambetta-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site.css?v=1">
+<link rel="stylesheet" href="/site.css?v=2">
 </head>
 <body>
 
 <div class="strip"><b>$QLOCK</b><span class="mono" id="ca">CA soon</span><button class="chip" id="caCopy" hidden>Copy</button><a class="chip amber" id="buy" href="#bounties">Launching on Meteora</a></div>
 
-<header class="nav" id="nav">
-  <a class="brand" href="/"><img src="/img/mark-64.png" alt=""><span>Qlock</span></a>
-  <nav><a href="#ladder">Puzzles</a><a href="#how">How it works</a><a href="#ai">For AI</a><a href="#bounties">Bounties</a><a href="#faq">FAQ</a></nav>
-  <a class="pill" href="#ladder">Open the ladder</a>
-</header>
+<nav class="snav" aria-label="Sticky navigation"><a class="brand logo" href="#"><img src="/img/mark-64.png" alt=""><span>Qlock</span></a><div class="snav-links"><a href="#ladder">Puzzles</a><a href="#how">How it works</a><a href="#ai">For AI</a><a href="#bounties">Bounties</a><a href="#faq">FAQ</a></div><a class="btn white sm" href="#ladder">Open the ladder</a></nav>
 
 <!-- HERO -->
 <section class="hero">
-  <div class="hero-bg" aria-hidden="true"></div>
-  <div class="wrap hero-in">
-    <h1 class="display rv"><span>Break the maths</span><span class="tint">before quantum does.</span></h1>
-    <p class="lede rv" style="--d:.15s">24 Solana wallets, each locked by the maths a quantum computer is meant to break. Solve one first, by hand, by cluster or by AI, and the SOL inside is yours. The answer is the key.</p>
-    <div class="ctas rv" style="--d:.25s"><a class="btn white" href="#ladder">See the puzzles</a><a class="round" href="#try" aria-label="Solve the first one">↗</a><a class="btn ghost" href="#try">Solve the first one</a></div>
+  <div class="sky" aria-hidden="true"></div>
+  <header class="nav">
+    <a class="brand logo" href="#"><img src="/img/mark-64.png" alt=""><span>Qlock</span></a>
+    <nav class="nav-links"><a href="#ladder">Puzzles</a><a href="#how">How it works</a><a href="#ai">For AI</a><a href="#bounties">Bounties</a><a href="#faq">FAQ</a></nav>
+    <div class="nav-right"><a class="navtxt" href="/llms.txt">llms.txt</a><a class="btn white sm" href="#ladder">Open the ladder</a></div>
+  </header>
+  <div class="wrap hero-in hero-copy">
+    <h1 class="display">Break the maths<br><span class="tint">before quantum does.</span></h1>
+    <p class="lede sub">24 Solana wallets, each locked by the maths a quantum computer is meant to break. Solve one first, by hand, by cluster or by AI, and the SOL inside is yours. The answer is the key.</p>
+    <div class="ctas"><a class="btn white" href="#ladder">See the puzzles</a><a class="round" href="#try" aria-label="Solve the first one">↗</a><a class="btn ghost" href="#try">Solve the first one</a></div>
   </div>
 
   <div class="wrap">
-    <div class="app rv" style="--d:.35s" id="ladder">
+    <div class="app" id="ladder"><div class="cur" id="cur" aria-hidden="true"></div><div class="toast" id="toast" aria-hidden="true"><i>✓</i><div><b id="tW">rsa-64</b><span id="tH">Right answer. It opens 716e…x4JG.</span></div></div>
       <aside class="side">
         <div class="who"><img src="/img/mark-64.png" alt=""><div><b>The ladder</b><span id="appSub">24 wallets · live</span></div></div>
         <a class="on" data-t="all"><i class="ic">▦</i>All rungs<em id="cAll">24</em></a>
@@ -219,7 +220,7 @@
 </section>
 
 <!-- CTA -->
-<section class="cta">
+<section class="cta"><div class="bg" aria-hidden="true"></div>
   <div class="cta-in"><h2 class="display rv">The first wallet<span>is waiting.</span></h2><p class="rv">Rung one falls in a browser. Rung eight might take a new idea.</p><a class="btn white rv" href="#try">Solve the first one</a></div>
 </section>
 
@@ -231,11 +232,12 @@
     <div><b>$QLOCK</b><a href="#bounties">Bounties</a><a href="https://x.com/useqlock">X</a><a href="#faq">FAQ</a></div>
   </div>
   <div class="wrap fbot"><span>© 2026 Qlock. Not affiliated with Anthropic, Meteora or Solana.</span><span>Puzzles are hard on purpose. Bounties are not a promise of profit.</span></div>
-  <div class="giant display" aria-hidden="true">Qlock</div>
+  <div class="giant" aria-hidden="true"><span class="display">Qlock</span></div>
 </footer>
 
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
 <script src="/config.js?v=1"></script>
 <script src="/assets/qlock.js?v=1"></script>
-<script src="/site.js?v=1"></script>
+<script src="/site.js?v=2"></script>
 </body>
 </html>

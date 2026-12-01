@@ -8,9 +8,72 @@
   const TRACK = { lattice: 'Lattice', rsa: 'Factoring', ecdlp: 'Elliptic curve' }
   const what = (p) => p.track === 'rsa' ? `Factor a ${p.bits}-bit N` : p.track === 'ecdlp' ? `Find a ${p.bits}-bit x on secp256k1` : `Recover s, n = ${p.n}`
 
-  // reveal on scroll
-  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) } }), { rootMargin: '0px 0px -8% 0px' })
-  $$('.rv').forEach((el) => io.observe(el))
+  // ---------------------------------------------------------------- motion (Soldify's kit, same timings)
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches, H = document.documentElement
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
+  const EASE = 'cubic-bezier(.16,1,.3,1)', out3 = (t) => 1 - Math.pow(1 - t, 3)
+  const tween = (ms, fn, e = out3) => new Promise((res) => { const t0 = performance.now(); const f = (now) => { const t = Math.min(1, (now - t0) / ms); fn(e(t)); t < 1 ? requestAnimationFrame(f) : res() }; requestAnimationFrame(f) })
+  const seen = (el, cb, o = { threshold: 0.15 }) => new IntersectionObserver(([e]) => cb(e.isIntersecting), o).observe(el)
+  const once = (el, cb, o) => { let d = false; seen(el, (v) => { if (v && !d) { d = true; cb() } }, o) }
+  const loop = (el, step) => { if (RM || !el) return; let on = false, busy = false; seen(el, async (v) => { on = v; if (!v || busy) return; busy = true; while (on) await step(); busy = false }) }
+  const roll = (el, txt) => { el.textContent = txt; if (!RM) el.animate([{ transform: 'translateY(70%)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 520, easing: EASE }) }
+  
+  // split the hero headline into words and the giant wordmark into letters
+  const splitWords = (root) => { let wi = 0; const walk = (node) => [...node.childNodes].forEach((n) => {
+    if (n.nodeType === 3) { const frag = document.createDocumentFragment(); n.textContent.split(/(\s+)/).forEach((part) => { if (!part) return; if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return } const s = document.createElement('span'); s.className = 'w'; s.style.setProperty('--i', wi++); s.textContent = part; frag.appendChild(s) }); n.replaceWith(frag) }
+    else if (n.nodeType === 1 && n.tagName !== 'BR') walk(n) }); walk(root) }
+  const h1 = document.querySelector('.hero h1'); if (h1) splitWords(h1)
+  const gw = document.querySelector('.giant span'); if (gw) gw.innerHTML = [...gw.textContent].map((c, i) => `<i style="--i:${i}">${c}</i>`).join('')
+  
+  // intro once the fonts are in
+  const go = () => requestAnimationFrame(() => requestAnimationFrame(() => H.classList.add('go')))
+  RM ? H.classList.add('go') : Promise.race([document.fonts ? document.fonts.ready : 0, sleep(900)]).then(go)
+  
+  // scroll reveals, staggered 80ms in reading order
+  const items = [...document.querySelectorAll('.rv, .giant')]
+  if (RM || !('IntersectionObserver' in window)) items.forEach((e) => e.classList.add('in'))
+  else {
+    const rio = new IntersectionObserver((ents) => {
+      ents.filter((e) => e.isIntersecting).sort((a, b) => (a.target.compareDocumentPosition(b.target) & 4 ? -1 : 1)).forEach((e, k) => {
+        const el = e.target, d = k * 80; el.style.transitionDelay = d + 'ms'; el.classList.add('in'); rio.unobserve(el); setTimeout(() => (el.style.transitionDelay = ''), d + 1300)
+      })
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 })
+    items.forEach((e) => rio.observe(e))
+  }
+  
+  // smooth scroll (Lenis, lerp .1), the photo lags, the copy lifts and fades, parallax photos, sticky nav after the hero
+  const heroEl = document.querySelector('.hero'), sky = document.querySelector('.sky'), copy = document.querySelector('.hero-copy'), snav = document.querySelector('.snav')
+  const pars = [...document.querySelectorAll('.cta .bg')]
+  let lenis = null
+  if (!RM && window.Lenis && !matchMedia('(pointer: coarse)').matches) lenis = new Lenis({ lerp: 0.1 })
+  let lastY = -1
+  const frame = () => {
+    const y = scrollY; if (y === lastY) return; lastY = y
+    const hh = heroEl ? heroEl.offsetHeight : 600
+    if (!RM && heroEl && y < hh + 60) {
+      const p = Math.min(1, y / hh)
+      if (sky) sky.style.transform = `translate3d(0,${(y * 0.14).toFixed(1)}px,0)`
+      if (copy) { copy.style.transform = `translate3d(0,${(-y * 0.1).toFixed(1)}px,0)`; copy.style.opacity = Math.max(0, 1 - p * 1.3).toFixed(3) }
+    }
+    if (!RM) for (const el of pars) { const r = el.parentElement.getBoundingClientRect(); if (r.bottom < -100 || r.top > innerHeight + 100) continue; el.style.transform = `translate3d(0,${((r.top + r.height / 2 - innerHeight / 2) / innerHeight * -70).toFixed(1)}px,0)` }
+    if (snav) snav.classList.toggle('on', y > hh - 140)
+  }
+  const tick = (t) => { if (lenis) lenis.raf(t); frame(); requestAnimationFrame(tick) }
+  requestAnimationFrame(tick)
+  document.querySelectorAll('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => {
+    const id = a.getAttribute('href'); e.preventDefault()
+    const t = id === '#' ? 0 : document.querySelector(id); if (t === null) return
+    const y = t === 0 ? 0 : Math.max(0, t.getBoundingClientRect().top + scrollY - 84)
+    lenis ? lenis.scrollTo(y, { duration: 1.4, force: true }) : scrollTo({ top: y, behavior: 'smooth' })
+  }))
+  
+  // numbers count up when they come into view
+  document.querySelectorAll('.stats b, [data-count]').forEach((el) => {
+    const m = el.textContent.trim().match(/^([^\d]*)([\d,.]+)(.*)$/); if (!m || RM) return
+    const [, pre, num, suf] = m, to = parseFloat(num.replace(/,/g, '')), fmt = (v) => pre + Math.round(v).toLocaleString('en-US') + suf
+    el.textContent = fmt(0); once(el, () => tween(1600, (t) => (el.textContent = fmt(to * t))), { threshold: 0.6 })
+  })
+  
 
   // CA strip
   if (C.CA) { $('#ca').textContent = C.CA; const b = $('#caCopy'); b.hidden = false; b.onclick = async () => { try { await navigator.clipboard.writeText(C.CA); b.textContent = 'Copied'; setTimeout(() => (b.textContent = 'Copy'), 1400) } catch {} }; const buy = $('#buy'); buy.textContent = 'Buy on Meteora'; buy.href = `https://www.meteora.ag/dbc/${C.CA}` }
@@ -30,7 +93,7 @@
 
   async function peek(id) {
     const p = await P.puzzle(id)
-    $('#pkTrack').textContent = TRACK[p.track]; $('#pkId').textContent = p.id; $('#pkW').textContent = short(p.wallet)
+    $('#pkTrack').textContent = TRACK[p.track]; $('#pkId').textContent = p.id
     $('#pkAsk').textContent = p.track === 'rsa' ? 'Find p, the smaller prime factor of' : p.track === 'ecdlp' ? `Find x, ${p.bits} bits, so that x · G =` : `Find s (${p.n} numbers mod 3329) so that b − A·s is small. b =`
     $('#pkNum').textContent = p.track === 'rsa' ? p.N : p.track === 'ecdlp' ? p.Q : p.b.join(', ')
     $('#pkIn').value = ''; $('#pkIn').placeholder = p.track === 'rsa' ? 'p =' : p.track === 'ecdlp' ? 'x =' : 's = 12, 3327, 0, …'
@@ -106,7 +169,7 @@ send(tx signed by kp)
 
 <span class="c"># the memo name goes on the board</span>`,
   }
-  const showCode = (k) => { $('#codeBox').innerHTML = CODE[k]; $$('#codeTabs button').forEach((b) => b.classList.toggle('on', b.dataset.k === k)) }
+  let showCode = (k) => { $('#codeBox').innerHTML = CODE[k]; $$('#codeTabs button').forEach((b) => b.classList.toggle('on', b.dataset.k === k)) }
   $$('#codeTabs button').forEach((b) => (b.onclick = () => showCode(b.dataset.k))); showCode('read')
 
   // ---------------------------------------------------------------- bounty calculator
@@ -123,6 +186,51 @@ send(tx signed by kp)
   function board() {
     const list = LADDER.filter((p) => SOLVED[p.id]).sort((a, b) => SOLVED[b.id].at - SOLVED[a.id].at); if (!list.length) return
     $('#boardRows').innerHTML = list.map((p) => { const s = SOLVED[p.id]; return `<div class="brow"><b class="mono">${p.id}</b><span>${s.name || 'no name left'}</span><span class="mono">${s.to ? short(s.to) : ''} · ${s.lamports ? sol(s.lamports) : ''}</span><a class="mono" href="https://solscan.io/tx/${s.signature}" target="_blank" rel="noopener">${new Date(s.at).toLocaleDateString()}</a></div>` }).join('')
+  }
+
+
+  // ---------------------------------------------------------------- the product working on its own
+  // hero: a cursor picks a rung, the real answer is solved in this tab and typed in, checked, and a toast says which wallet it opens
+  const app = $('#ladder'), cur = $('#cur'), toast = $('#toast')
+  const at = (el, dx = 0.5, dy = 0.5) => { const a = app.getBoundingClientRect(), b = el.getBoundingClientRect(); return `${(b.left - a.left + b.width * dx).toFixed(0)}px ${(b.top - a.top + b.height * dy).toFixed(0)}px` }
+  let hold = false; app.addEventListener('pointerenter', () => (hold = true)); app.addEventListener('pointerleave', () => (hold = false))
+  const DEMO = ['rsa-64', 'lattice-8', 'rsa-64', 'ecdlp-32'], ANS = {}; let pass = 0
+  const type = async (el, txt, ms) => { for (let i = 1; i <= txt.length; i++) { el.value = txt.slice(0, i); await sleep(ms) } }
+  loop(app, async () => {
+    await sleep(1600); if (hold || !LADDER.length) return sleep(1500)
+    const id = DEMO[pass++ % DEMO.length]
+    if (!ANS[id]) ANS[id] = await P.solve(id)
+    const row = $(`#rows .row[data-id="${id}"]`); if (!row) return sleep(1000)
+    $('#rows').scrollTo({ top: row.offsetTop - 60, behavior: 'smooth' }); await sleep(500)
+    cur.style.opacity = 1; cur.style.translate = at(row, 0.3, 0.55); await sleep(1150); if (hold) return
+    row.classList.add('hit'); selected = id; draw(); await peek(id); await sleep(500)
+    const inp = $('#pkIn'); cur.style.translate = at(inp, 0.8, 0.6); await sleep(1000); inp.classList.add('focus')
+    const show = ANS[id].length > 34 ? ANS[id].slice(0, 34) : ANS[id]; await type(inp, show, ANS[id].length > 20 ? 28 : 60); inp.value = ANS[id]
+    await sleep(350); cur.style.translate = at($('#pkGo'), 0.62, 0.5); await sleep(1050); inp.classList.remove('focus')
+    $('#pkGo').animate([{ transform: 'scale(1)' }, { transform: 'scale(.96)' }, { transform: 'scale(1)' }], { duration: 260, easing: EASE }); $('#pkGo').click(); await sleep(500)
+    const p = await P.puzzle(id); $('#tW').textContent = id; $('#tH').textContent = `Right answer. It opens ${short(p.wallet)}.`
+    toast.classList.add('on'); await sleep(2800)
+    toast.classList.remove('on'); cur.style.opacity = 0; $$('#rows .row.hit').forEach((r) => r.classList.remove('hit'))
+  })
+
+  // the claim slip prints line by line, then the stamp lands
+  const slip = $('.slip')
+  if (slip) loop(slip, async () => {
+    const lines = $$('.sid, .sr', slip), stamp = $('.stamp', slip)
+    lines.forEach((l) => l.classList.remove('on')); stamp.classList.remove('on'); await sleep(500)
+    for (const l of lines) { l.classList.add('on'); await sleep(230) }
+    await sleep(350); stamp.classList.add('on'); await sleep(4200)
+  })
+  if (RM && slip) $$('.sid, .sr, .stamp', slip).forEach((e) => e.classList.add('on'))
+
+  // code tabs advance on their own (the progress line under the tab is the timer); hovering holds them
+  const codeEl = $('.code'), KEYS = ['read', 'key', 'claim']
+  if (codeEl) {
+    $$('#codeTabs button').forEach((b) => b.addEventListener('animationend', () => { if (b.classList.contains('on')) showCode(KEYS[(KEYS.indexOf(b.dataset.k) + 1) % 3]) }))
+    codeEl.addEventListener('pointerenter', () => codeEl.classList.add('hold')); codeEl.addEventListener('pointerleave', () => codeEl.classList.remove('hold'))
+    seen(codeEl, (v) => codeEl.classList.toggle('vis', v), { threshold: 0.3 })
+    const box = $('#codeBox'), base = showCode
+    showCode = (k) => { base(k); if (!RM) box.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 600, easing: EASE }) }
   }
 
   load(); tryShow()
